@@ -441,6 +441,20 @@ Fuzz testing against a test copy of the Worker found five small input-handling f
 
 ---
 
+## 2026-11-18 — Payee-verification registries · NUT-18 tag copying · coins hidden in pictures
+
+**Sources (read 18 Nov 2026):** a payee-verification registry service's public developer docs (encryption, status rules, send API) and pricing page; cashubtc/nuts pull requests #476 and #474; the Kakaonut repository (MIT, v0.1.0). From Boardroom Brief 6.
+**Open findings:** one design question for NutPub, kept private until it's addressed.
+
+**Findings:**
+- **Payee registries.** A wallet asks a central server whether a scanned destination is genuine. The lookup sends the destination itself, so the server learns who is about to be paid, and when. For Lightning invoices and several other types, the stored copy's key is derived from the destination, so anyone who has the destination can read it. When the server is unreachable the check reports "incomplete" and the send is not blocked: an attacker who can block the lookup (on venue wifi, say) gets the same result as no check. Lesson for us: answer "who am I paying?" with a signature the payer checks, never a list someone else keeps.
+- **NUT-18 #476 (open).** A payer must lock to a payment request's spending condition in full, including tags it doesn't recognise. Share's 402 sends no spending condition today, so nothing changes. NutPub's payer keeps only the tags it uses today. The gate refuses anything else, so it fails closed. Due to be fixed before any new tag is used. Companion #474 (open) has mints ignore unknown tags.
+- **Coins hidden in pictures.** Hiding a bearer token in an image's low bits isn't encryption: whoever has the picture can spend it, recompression destroys it, and standard tools can detect it. Safe only when the coin is locked to the recipient's key.
+
+**Actions:** carried into the private session plan. Informed by Boardroom Brief 6 (18 Nov 2026).
+
+---
+
 ## Supplier watch
 
 Advisories for software we depend on, checked against how we use it. Summaries only; anything that affects us and is still open is kept private until fixed.

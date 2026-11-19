@@ -187,6 +187,11 @@ Pending: S-numo-v31 (numo_navy refs), app display name ("Relay"), Icon-B.
 - ~~Upgrade Cloudflare Workers to Paid~~ — done (Workers Paid live for the Share Worker)
 - Commission rate planning conversation before first real merchant
 
+**From Boardroom Brief 6 (run 18 Nov 2026; recommendations, not decided):**
+- **Merchant copy must be true per product.** "We don't keep a list of who you pay" holds everywhere. "Your keys stay on your device" holds for NutPub and Share, but **not for Merchant as built**: settlement runs through our phoenixd node and stamps come from our mint. Merchant gets its own honest line. Never name a competitor in public copy (a payee-registry service prompted this).
+- **Trade mark knockout, first pass,** on "Refueler", "The NutPub" and "Refueler Pass" ("Pass" alone is generic). Classes 9, 41, 42, 43. A flag list, not a clearance opinion; then a trade mark attorney (about half a day, a contractor) before filing. UK IPO fees checked at source. Before NutPub's first real gig or Share Beta, whichever comes first.
+- **Licence check before any Merchant, NumoPay or Pass repo goes public:** `refueler-darwin-bridge` is still "TBD"; the NumoPay fork inherits its upstream licence. Public repos and dated Notes articles are the prior art, so publish design notes with dates while product work stays paused.
+
 ---
 
 ## Queued sessions
