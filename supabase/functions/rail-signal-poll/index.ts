@@ -1,9 +1,34 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
+// Legacy-Keys-2 (3 Dec 2026): off the legacy keys. Deployed with verify_jwt = false;
+// the caller is checked below instead. pg_cron (via pg_net) sends the secret key
+// named "cron" in the apikey header; the DB client uses the "default" secret key.
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const SECRET_KEYS: Record<string, string> = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+const DB_KEY = SECRET_KEYS["default"];
+const CRON_KEY = SECRET_KEYS["cron"];
 
-const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
+// Names only, never values: proves which keys the platform hands us.
+console.log(`rail-signal-poll boot: secret key names = ${Object.keys(SECRET_KEYS).join(",")}`);
+if (!DB_KEY) throw new Error("SUPABASE_SECRET_KEYS has no 'default' entry");
+
+const supabase = createClient(SUPABASE_URL, DB_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+// Compare SHA-256 digests so length and content don't leak through timing.
+async function sameSecret(presented: string, expected: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(presented)),
+    crypto.subtle.digest("SHA-256", enc.encode(expected)),
+  ]);
+  const x = new Uint8Array(a);
+  const y = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
 
 async function getSecret(name: string): Promise<string> {
   const { data, error } = await supabase.rpc("get_decrypted_secret", { secret_name: name });
@@ -110,6 +135,14 @@ const FEEDS: FeedConfig[] = [
 ];
 
 Deno.serve(async (req: Request) => {
+  const presented = req.headers.get("apikey") ?? "";
+  if (!CRON_KEY || !(await sameSecret(presented, CRON_KEY))) {
+    return new Response(JSON.stringify({ error: "unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   const results: Record<string, unknown> = {};
 
   for (const cfg of FEEDS) {
