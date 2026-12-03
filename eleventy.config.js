@@ -26,6 +26,7 @@ module.exports = function (eleventyConfig) {
   // Merchant tablet — companion CSS and JS copied verbatim
   eleventyConfig.addPassthroughCopy("src/merchant/merchant-tablet-styles.css");
   eleventyConfig.addPassthroughCopy("src/merchant/merchant-tablet-logic.js");
+  eleventyConfig.addPassthroughCopy("src/merchant/merchant-tablet-pure.js");
 
   // Cloudflare Pages headers and redirects
   eleventyConfig.addPassthroughCopy("src/_headers");

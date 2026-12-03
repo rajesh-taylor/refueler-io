@@ -150,13 +150,7 @@ function updatePinDots(containerId, dotPrefix, count) {
   }
 }
 function pinKey(val) {
-  if (val === 'del') {
-    _staffPinBuffer = _staffPinBuffer.slice(0, -1);
-  } else if (val === 'clear') {
-    _staffPinBuffer = '';
-  } else if (_staffPinBuffer.length < 4) {
-    _staffPinBuffer += val;
-  }
+  _staffPinBuffer = MT.pinBufferNext(_staffPinBuffer, val);
   updatePinDots('pin-dots', 'pd', _staffPinBuffer.length);
   if (_staffPinBuffer.length === 4) verifyStaffPin(_staffPinBuffer);
 }
@@ -259,13 +253,7 @@ function closeOwnerOverlay() {
   _ownerPinBuffer = '';
 }
 function ownerPinKey(val) {
-  if (val === 'del') {
-    _ownerPinBuffer = _ownerPinBuffer.slice(0, -1);
-  } else if (val === 'clear') {
-    _ownerPinBuffer = '';
-  } else if (_ownerPinBuffer.length < 4) {
-    _ownerPinBuffer += val;
-  }
+  _ownerPinBuffer = MT.pinBufferNext(_ownerPinBuffer, val);
   updatePinDots('owner-pin-dots', 'opd', _ownerPinBuffer.length);
   if (_ownerPinBuffer.length === 4) verifyOwnerPin(_ownerPinBuffer);
 }
@@ -537,10 +525,10 @@ async function opsSignOut() { await signOut(); }
 function renderNavIdentity() {
   const leftBlock = document.getElementById('nav-identity-left');
   if (!leftBlock) return;
-  const logoUrl = _venueData?.logo_url;
+  const logoUrl = MT.safeHttpsUrl(_venueData?.logo_url);
   if (logoUrl) {
     leftBlock.innerHTML = `
-      <img class="nav-venue-logo" src="${logoUrl}" alt="venue logo" onerror="this.parentElement.innerHTML=navWordmarkHTML()">
+      <img class="nav-venue-logo" src="${MT.escHtml(logoUrl)}" alt="venue logo" onerror="this.parentElement.innerHTML=navWordmarkHTML()">
       <div class="nav-divider"></div>
       <div class="nav-terminal-lbl">MERCHANT TERMINAL</div>`;
   } else {
@@ -627,52 +615,19 @@ async function loadVenueDetails(venueId) {
 }
 
 // ─── TIME HELPERS ─────────────────────────────────────────────────────────────
-function minutesAgo(isoString) {
-  const diff = Math.floor((Date.now() - new Date(isoString).getTime()) / 60000);
-  if (diff < 1) return 'just now';
-  if (diff === 1) return '1 min ago';
-  return diff + ' mins ago';
-}
+const minutesAgo = (isoString) => MT.minutesAgo(isoString);
 
 // ─── ORDER TILE ───────────────────────────────────────────────────────────────
 // Status: PENDING gold · IN PREP #7899D4 · READY #3DCA7A.
 // Status always doubled by word and position — never colour alone.
 // Identifier ≥18px (accessibility floor, locked TDP-B).
 // Stamp glyph: calm ✦ settles onto tile on READY. Plumbing-agnostic.
-function badgeClassForStatus(status) {
-  if (status === 'ready')   return ['badge-ready',   'READY'];
-  if (status === 'in_prep') return ['badge-inprep',  'IN PREP'];
-  return                           ['badge-pending',  'PENDING'];
-}
-
+// Markup lives in merchant-tablet-pure.js (escaped, fuzz-tested).
 function renderOrderTile(order) {
   const tile = document.createElement('div');
-  const isReady  = order.status === 'ready';
-  const [badgeClass, badgeText] = badgeClassForStatus(order.status);
-  const identifier = order.identifier || ('#' + (order.id || '').slice(0, 6).toUpperCase());
-  const itemName   = order.item_name  || order.product_name || order.item_summary || 'Order';
-  const itemMods   = order.modifiers  || order.notes || '';
-
-  tile.className = 'order-tile' + (isReady ? ' tile-stamp-issued' : '');
-  tile.id = 'order-' + order.id;
-  tile.innerHTML = `
-    <div class="order-tile-head">
-      <div class="order-tile-identity">
-        <span class="order-identifier">${identifier}</span>
-        <span class="order-id-sep">·</span>
-        <span class="order-item-text">${itemName}${itemMods ? ' · ' + itemMods : ''}</span>
-      </div>
-      <div class="order-status-badge ${badgeClass}">${badgeText}</div>
-    </div>
-    <div class="order-tile-time">${minutesAgo(order.created_at)}</div>
-    <div class="order-actions">
-      ${isReady
-        ? `<button class="btn-mark-ready already-ready" disabled>✓ READY FOR COLLECTION</button>
-           <button class="btn-dismiss" onclick="dismissOrder('${order.id}')">DISMISS</button>`
-        : `<button class="btn-mark-ready" onclick="markOrderReady('${order.id}', this)">✓ MARK READY</button>`
-      }
-    </div>
-    <span class="tile-stamp-glyph" aria-hidden="true">✦</span>`;
+  tile.className = 'order-tile' + (order.status === 'ready' ? ' tile-stamp-issued' : '');
+  tile.id = 'order-' + MT.safeId(order.id);
+  tile.innerHTML = MT.orderTileHTML(order);
   return tile;
 }
 
@@ -792,7 +747,7 @@ async function markOrderReady(orderId, btn) {
       if (actions) {
         actions.innerHTML = `
           <button class="btn-mark-ready already-ready" disabled>✓ READY FOR COLLECTION</button>
-          <button class="btn-dismiss" onclick="dismissOrder('${orderId}')">DISMISS</button>`;
+          <button class="btn-dismiss" onclick="dismissOrder('${MT.safeId(orderId)}')">DISMISS</button>`;
       }
       // Stamp glyph: settle onto tile (plumbing-agnostic — triggered by status, not payment)
       tile.classList.add('tile-stamp-issued');
@@ -1125,7 +1080,7 @@ async function saveLightningAddress() {
   if (!input) return;
   const newAddress = input.value.trim();
   // Basic Lightning address format check
-  if (!newAddress || !newAddress.includes('@') || newAddress.split('@').length !== 2) {
+  if (!MT.isLightningAddressShape(newAddress)) {
     if (errEl) { errEl.textContent = 'Enter a valid Lightning address (e.g. you@walletofsatoshi.com)'; errEl.classList.add('show'); }
     input.focus();
     return;
@@ -1300,15 +1255,7 @@ async function loadMenuItems() {
   }
 }
 
-function _groupByCategory(items) {
-  const map = {};
-  items.forEach(item => {
-    const cat = item.category || 'Uncategorised';
-    if (!map[cat]) map[cat] = [];
-    map[cat].push(item);
-  });
-  return map;
-}
+const _groupByCategory = (items) => MT.groupByCategory(items);
 
 // ── Chip panel (queue view) ───────────────────────────────────────────────────
 
@@ -1321,16 +1268,16 @@ function _renderMenuChips() {
   }
   const grouped = _groupByCategory(_menuItems);
   let html = '';
-  Object.entries(grouped).forEach(([cat, items]) => {
+  grouped.forEach((items, cat) => {
     html += `<div class="menu-chip-cat">
-      <span class="menu-chip-cat-label">${cat}</span>
+      <span class="menu-chip-cat-label">${MT.escHtml(cat)}</span>
       <div class="menu-chip-row">`;
     items.forEach(item => {
       const off = !item.available;
       html += `<div class="menu-chip${off ? ' menu-chip--off' : ''}">
         <span class="menu-chip-dot${off ? ' menu-chip-dot--off' : ''}"></span>
-        <span class="menu-chip-name">${item.name}</span>
-        <span class="menu-chip-price">£${parseFloat(item.price_gbp).toFixed(2)}</span>
+        <span class="menu-chip-name">${MT.escHtml(item.name)}</span>
+        <span class="menu-chip-price">${MT.priceText(item.price_gbp)}</span>
       </div>`;
     });
     html += '</div></div>';
@@ -1398,17 +1345,17 @@ function _renderMenuOverlayList() {
   }
   const grouped = _groupByCategory(_menuItems);
   let html = '';
-  Object.entries(grouped).forEach(([cat, items]) => {
-    html += `<div class="mo-cat-label">${cat}</div>`;
+  grouped.forEach((items, cat) => {
+    html += `<div class="mo-cat-label">${MT.escHtml(cat)}</div>`;
     items.forEach(item => {
       const on = item.available;
       html += `<div class="mo-item-row">
         <div class="mo-item-left">
-          <span class="mo-item-name">${item.name}</span>
-          <span class="mo-item-price">£${parseFloat(item.price_gbp).toFixed(2)}</span>
+          <span class="mo-item-name">${MT.escHtml(item.name)}</span>
+          <span class="mo-item-price">${MT.priceText(item.price_gbp)}</span>
         </div>
         <label class="owner-toggle" aria-label="${on ? 'Mark unavailable' : 'Mark available'}">
-          <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleItemAvailable('${item.id}', this.checked)">
+          <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleItemAvailable('${MT.safeId(item.id)}', this.checked)">
           <span class="owner-toggle-track"></span>
         </label>
       </div>`;
@@ -1449,7 +1396,7 @@ async function _renderTopItemsToday() {
     sorted.forEach(([name, count]) => {
       const pct = Math.round((count / max) * 100);
       html += `<div class="mc-top-row">
-        <span class="mc-top-name">${name}</span>
+        <span class="mc-top-name">${MT.escHtml(name)}</span>
         <div class="mc-top-bar-wrap"><div class="mc-top-bar" style="width:${pct}%"></div></div>
         <span class="mc-top-count">${count}</span>
       </div>`;
@@ -1476,7 +1423,7 @@ function _renderUnavailableCard() {
       }
       html += `<div class="mc-unavail-row">
         <span class="mc-unavail-dot"></span>
-        <span class="mc-unavail-name">${item.name}</span>
+        <span class="mc-unavail-name">${MT.escHtml(item.name)}</span>
         <span class="mc-unavail-since">${since ? 'since ' + since : ''}</span>
       </div>`;
     });
@@ -1497,9 +1444,9 @@ function _renderLastImportCard() {
     const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     html += `
       <div class="mc-import-row"><span class="mc-import-label">Date</span><span class="mc-import-val">${label}</span></div>
-      <div class="mc-import-row"><span class="mc-import-label">Items loaded</span><span class="mc-import-val">${data.count}</span></div>
-      <div class="mc-import-row"><span class="mc-import-label">Categories</span><span class="mc-import-val">${data.cats}</span></div>
-      <div class="mc-import-row"><span class="mc-import-label">Unavailable</span><span class="mc-import-val${data.unavail > 0 ? ' mc-import-val--warn' : ''}">${data.unavail}</span></div>`;
+      <div class="mc-import-row"><span class="mc-import-label">Items loaded</span><span class="mc-import-val">${MT.escHtml(data.count)}</span></div>
+      <div class="mc-import-row"><span class="mc-import-label">Categories</span><span class="mc-import-val">${MT.escHtml(data.cats)}</span></div>
+      <div class="mc-import-row"><span class="mc-import-label">Unavailable</span><span class="mc-import-val${data.unavail > 0 ? ' mc-import-val--warn' : ''}">${MT.escHtml(data.unavail)}</span></div>`;
   }
   card.innerHTML = html;
 }
