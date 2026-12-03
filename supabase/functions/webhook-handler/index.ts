@@ -1,4 +1,9 @@
 /**
+ * RETIRED 3 Dec 2026 (Clean-up-Fuzz-1): deleted from the Supabase project. No Numo/Relay
+ * tablets are in the field, NUMO_WEBHOOK_SECRET was never set, and none of the columns it
+ * writes (event_id, terminal_vendor, amount_msat, ...) exist in merchant_orders. Rebuild
+ * against the real tables when Relay ships; svix.ts (signature check) is fuzz-tested.
+ *
  * Supabase Edge Function: webhook-handler (Numo terminal adapter)
  *
  * Receives payment.received events from Numo Android terminals,
@@ -20,6 +25,7 @@
  */
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { checkNumoPayload, verifySvixSignature } from "./svix.ts";
 
 // Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
 // until the legacy keys are switched off (14 Dec 2026), then go in step 8.
@@ -28,9 +34,6 @@ const PUBLISHABLE_KEYS: Record<string, string> = JSON.parse(Deno.env.get("SUPABA
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
-const WHSEC_PREFIX = "whsec_";
-const TIMESTAMP_TOLERANCE_SECONDS = 300; // 5 minutes — matches blink-webhook
-const TERMINAL_VENDOR = "numo";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -110,13 +113,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return json({ error: "Invalid JSON body" }, 400);
   }
 
-  if (!raw.eventId || !raw.amountMsat || !raw.paymentHash) {
-    return json({ error: "Missing required fields: eventId, amountMsat, paymentHash" }, 400);
-  }
-
-  if (raw.terminalVendor !== TERMINAL_VENDOR) {
-    return json({ error: `Unexpected terminalVendor: ${raw.terminalVendor}` }, 400);
-  }
+  const problem = checkNumoPayload(raw);
+  if (problem) return json({ error: problem }, 400);
 
   // ── Normalise → TerminalPaymentEvent ─────────────────────────────────────
   const event: TerminalPaymentEvent = normalise(raw);
@@ -155,73 +153,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
   console.log(`payment.received processed: eventId=${event.eventId} amountMsat=${event.amountMsat}`);
   return json({ received: true, eventId: event.eventId }, 200);
 });
-
-// ── verifySvixSignature ───────────────────────────────────────────────────────
-
-async function verifySvixSignature({
-  secret,
-  svixId,
-  svixTimestamp,
-  svixSignature,
-  rawBody,
-}: {
-  secret: string;
-  svixId: string;
-  svixTimestamp: string;
-  svixSignature: string;
-  rawBody: string;
-}): Promise<{ ok: boolean; reason?: string }> {
-
-  const tsSeconds = parseInt(svixTimestamp, 10);
-  if (isNaN(tsSeconds)) {
-    return { ok: false, reason: "svix-timestamp is not a number" };
-  }
-  const nowSeconds = Math.floor(Date.now() / 1000);
-  if (Math.abs(nowSeconds - tsSeconds) > TIMESTAMP_TOLERANCE_SECONDS) {
-    return {
-      ok: false,
-      reason: `Timestamp out of tolerance: diff=${Math.abs(nowSeconds - tsSeconds)}s`,
-    };
-  }
-
-  if (!secret.startsWith(WHSEC_PREFIX)) {
-    return { ok: false, reason: "Secret does not start with whsec_" };
-  }
-  const base64Key = secret.slice(WHSEC_PREFIX.length);
-  const keyBytes = Uint8Array.from(atob(base64Key), (c) => c.charCodeAt(0));
-
-  const cryptoKey = await crypto.subtle.importKey(
-    "raw",
-    keyBytes,
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-
-  const signedContent = `${svixId}.${svixTimestamp}.${rawBody}`;
-  const signedBytes = new TextEncoder().encode(signedContent);
-  const sigBytes = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, signedBytes));
-  const expectedB64 = btoa(String.fromCharCode(...sigBytes));
-  const expectedSig = `v1,${expectedB64}`;
-
-  const candidates = svixSignature.split(" ").map((s) => s.trim()).filter(Boolean);
-  for (const candidate of candidates) {
-    if (timingSafeEqual(candidate, expectedSig)) {
-      return { ok: true };
-    }
-  }
-
-  return { ok: false, reason: "No matching signature candidate" };
-}
-
-function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
 
 function normalise(raw: NumoRawPayload): TerminalPaymentEvent {
   return {
