@@ -100,19 +100,20 @@ activePage: "status"
 
       <div class="integrity-card">
         <div class="integrity-card-label">Technical: Cashu NUT-00 blind signatures · NUT-07 double-spend ledger</div>
-        <div class="integrity-card-value">✓ Transfers can't be linked to you</div>
+        <div class="integrity-card-value">✓ Free transfers need no name</div>
         <div class="integrity-card-note">
-          No account. No email. Uploads are authorised by an anonymous credential —
-          the server grants access without learning who you are.
+          Free transfers need no account and no email. Each upload is authorised by an anonymous
+          credential, so the server grants access without learning who you are. If you sign in as a
+          Citizen, we keep your email address and plan: see <a href="/notes/what-share-keeps/">What Share keeps</a>.
         </div>
       </div>
 
       <div class="integrity-card">
-        <div class="integrity-card-label">Technical: BLAKE3 WASM · server-side chunk verification</div>
-        <div class="integrity-card-value">✓ Files arrive intact</div>
+        <div class="integrity-card-label">Technical: BLAKE3 WASM · server-side check on upload</div>
+        <div class="integrity-card-value">✓ Each piece checked as it's stored</div>
         <div class="integrity-card-note">
-          Each chunk is hashed before upload and verified by the server on receipt.
-          Any corruption or tampering in transit is caught and rejected automatically.
+          Each piece is hashed in your browser before upload, and the server checks it against
+          that hash before storing it. A piece that doesn't match is refused.
         </div>
       </div>
 
@@ -126,11 +127,11 @@ activePage: "status"
       </div>
 
       <div class="integrity-card">
-        <div class="integrity-card-label">Technical: Cloudflare R2 lifecycle rules · 92-day hard cap</div>
+        <div class="integrity-card-label">Technical: expiry checked on every request · Cloudflare R2 lifecycle rules</div>
         <div class="integrity-card-value">✓ Expired files can't be downloaded</div>
         <div class="integrity-card-note">
           Every transfer has an expiry. When it passes, the link stops working at once.
-          The encrypted data is then cleared by Cloudflare's storage layer no later than 92 days after upload.
+          The encrypted pieces are deleted when you delete the transfer, or at most two days after it expires.
         </div>
       </div>
 
