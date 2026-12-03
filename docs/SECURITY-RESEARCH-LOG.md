@@ -463,3 +463,6 @@ Advisories for software we depend on, checked against how we use it. Summaries o
 - **16 Oct 2026 · GHSA-36p8-mvp6-cv38 (wrangler)** — not affected: fixed in 4.59.1, we run 4.145.0; dev tool only.
 - **20 Oct 2026 · CVE-2026-96889 / GHSA-wq5f-xc86-pv6w (sharp/librsvg)** — dev tools only (wrangler/miniflare, vitest plugin), not in anything served. Tooling bump scheduled.
 - **20 Oct 2026 · GHSA-vqf5-2xx6-9wfm (codeql-action)** — not affected: our pinned version is outside the affected range.
+- **31 Oct 2026 · CVE-2026-96889 (sharp/librsvg)** — closed: the tooling bump landed (sharp 0.35.5, libvips 1.3.4). Never in anything served.
+- **2 Dec 2026 · GHSA-37g9-w4hg-h9qr (ws)** — not affected in anything served: memory use through automatic pongs, in local dev servers only (Eleventy, Share's dev tools). Bumped to 8.23.0 in refueler.io and Share the same day; wrangler's own copy updates when Cloudflare ships it.
+- **2 Dec 2026 · GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f (cross-spawn)** — not affected: Windows-only command injection, in a dev tool (eslint), and we build on macOS and Linux. Bumped to 7.1.2 in Share the same day.
