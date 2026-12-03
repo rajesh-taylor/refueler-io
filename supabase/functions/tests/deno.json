@@ -1,0 +1,10 @@
+{
+  "nodeModulesDir": "none",
+  "imports": {
+    "fast-check": "npm:fast-check@3.23.2",
+    "@std/assert": "jsr:@std/assert@1.0.13"
+  },
+  "tasks": {
+    "fuzz": "deno test --allow-env=FC_RUNS ."
+  }
+}
