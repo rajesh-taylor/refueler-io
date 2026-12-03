@@ -716,20 +716,13 @@
         <span class="nav-icon">⬡</span> Telemetry
       </div>
       <div class="nav-item" data-section="logs">
-        <span class="nav-icon">≡</span> Log Stream
+        <span class="nav-icon">≡</span> Live Orders
       </div>
       <div class="nav-item" data-section="orders">
         <span class="nav-icon">◈</span> Orders
       </div>
-      <div class="nav-item" data-section="sessions">
-        <span class="nav-icon">◻</span> Sessions
-      </div>
       <div class="nav-item" data-section="venues">
         <span class="nav-icon">◈</span> Venues
-      </div>
-      <div class="nav-section-label" style="margin-top:0.75rem">Ops</div>
-      <div class="nav-item" data-section="json">
-        <span class="nav-icon">{ }</span> JSON Import
       </div>
     </nav>
 
@@ -760,16 +753,8 @@
 
     <!-- ── Telemetry ─────────────────────────────────────────── -->
     <section id="section-telemetry">
-      <div class="section-label">Platform Telemetry — 3×3</div>
+      <div class="section-label">Platform Telemetry</div>
       <div class="telemetry-grid">
-
-        <!-- Tile 1: Blink Wallet Balance -->
-        <div class="tel-tile status-neutral" id="tile-zbd">
-          <div class="tel-label">Blink Wallet</div>
-          <div class="tel-value loading" id="zbd-val">—</div>
-          <div class="tel-meta" id="zbd-meta">Initialising…</div>
-          <span class="tel-badge badge-info" id="zbd-badge">BOLT11</span>
-        </div>
 
         <!-- Tile 2: BTC/GBP Spot -->
         <div class="tel-tile status-neutral" id="tile-btc">
@@ -787,28 +772,12 @@
           <span class="tel-badge badge-ok" id="geo-badge">ON-DEVICE</span>
         </div>
 
-        <!-- Tile 4: Auth Events -->
-        <div class="tel-tile status-neutral" id="tile-auth">
-          <div class="tel-label">Auth Events</div>
-          <div class="tel-value loading" id="auth-val">—</div>
-          <div class="tel-meta" id="auth-meta">Magic link sessions</div>
-          <span class="tel-badge badge-info" id="auth-badge">SESSIONS</span>
-        </div>
-
         <!-- Tile 5: Refueler Earnings -->
         <div class="tel-tile status-neutral" id="tile-earn">
           <div class="tel-label">Refueler Earnings</div>
           <div class="tel-value loading" id="earn-val">—</div>
           <div class="tel-meta" id="earn-meta">Commission accrued (GBP)</div>
           <span class="tel-badge badge-info" id="earn-badge">COMMISSION</span>
-        </div>
-
-        <!-- Tile 6: Error Stack -->
-        <div class="tel-tile status-ok" id="tile-err">
-          <div class="tel-label">Error Stack</div>
-          <div class="tel-value" id="err-val">0</div>
-          <div class="tel-meta" id="err-meta">Voided log entries</div>
-          <span class="tel-badge badge-ok" id="err-badge">CLEAN</span>
         </div>
 
         <!-- Tile 7: Cumulative Lightning Volume -->
@@ -888,23 +857,6 @@
         </table>
       </div>
 
-      <!-- log_entries stream -->
-      <div class="section-label" style="margin-bottom:0.5rem;">Log Entries — log_entries table</div>
-      <div class="log-stream-wrap">
-        <div class="log-toolbar">
-          <button class="log-filter-btn active" data-filter="all">All</button>
-          <button class="log-filter-btn" data-filter="auth">Auth</button>
-          <button class="log-filter-btn" data-filter="order">Order</button>
-          <button class="log-filter-btn" data-filter="geofence">Geofence</button>
-          <button class="log-filter-btn" data-filter="error">Error</button>
-          <button class="log-filter-btn" data-filter="system">System</button>
-          <span class="log-count" id="log-count">0 entries</span>
-          <input class="log-search" type="text" id="log-search" placeholder="Search logs…" />
-        </div>
-        <div class="log-body" id="log-body">
-          <div class="log-empty">No log entries — run a refresh.</div>
-        </div>
-      </div>
     </section>
 
     <!-- ── Orders ────────────────────────────────────────────── -->
@@ -929,29 +881,6 @@
           </thead>
           <tbody id="orders-tbody">
             <tr><td colspan="8" style="color:var(--text-tertiary);padding:1.5rem 1rem;font-family:var(--mono);font-size:0.72rem;">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ── Sessions ──────────────────────────────────────────── -->
-    <section id="section-sessions" class="hidden">
-      <div class="data-panel">
-        <div class="data-panel-header">
-          <span class="panel-title">Sessions</span>
-          <span class="panel-count" id="sessions-count">—</span>
-        </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Session ID</th>
-              <th>Site</th>
-              <th>Notes</th>
-              <th>Created</th>
-            </tr>
-          </thead>
-          <tbody id="sessions-tbody">
-            <tr><td colspan="4" style="color:var(--text-tertiary);padding:1.5rem 1rem;font-family:var(--mono);font-size:0.72rem;">Loading…</td></tr>
           </tbody>
         </table>
       </div>
@@ -987,26 +916,6 @@
               <tr><td colspan="6" style="color:var(--text-tertiary);padding:1.5rem 1rem;font-family:var(--mono);font-size:0.72rem;">Loading…</td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── JSON Import ────────────────────────────────────────── -->
-    <section id="section-json" class="hidden">
-      <div class="json-panel">
-        <div class="json-panel-header">
-          <span class="panel-title">JSON Import</span>
-          <span class="json-badge-legacy">Legacy · Ops Use</span>
-        </div>
-        <div class="json-body">
-          <label class="auth-label">Paste JSON payload</label>
-          <textarea class="json-textarea" id="json-input" placeholder='{"session_id":"s001","entry_type":"order","label":"Test entry"}' spellcheck="false"></textarea>
-          <div class="json-actions">
-            <button class="json-btn json-btn-primary" id="json-validate-btn">Validate</button>
-            <button class="json-btn json-btn-primary" id="json-import-btn">Import to log_entries</button>
-            <button class="json-btn json-btn-secondary" id="json-clear-btn">Clear</button>
-          </div>
-          <div class="json-output" id="json-output"></div>
         </div>
       </div>
     </section>
@@ -1085,14 +994,12 @@ document.getElementById('sign-out').addEventListener('click', async () => {
 checkSession();
 
 // ─── Navigation ───────────────────────────────────────────────────────
-const sections = ['telemetry','logs','orders','sessions','venues','json'];
+const sections = ['telemetry','logs','orders','venues'];
 const sectionTitles = {
   telemetry:  ['Telemetry', 'Live platform health — Supabase project tihgvdokeofnjxjkenmm'],
-  logs:       ['Log Stream', 'log_entries table — latest 200 rows'],
+  logs:       ['Live Orders', 'orders table — latest payments'],
   orders:     ['Orders', 'orders table — latest 50 rows'],
-  sessions:   ['Sessions', 'sessions table — all rows'],
   venues:     ['Venues', 'venue_partners table — all 13 entries'],
-  json:       ['JSON Import', 'Legacy ops utility — import JSON to log_entries'],
 };
 
 document.querySelectorAll('.nav-item').forEach(item => {
@@ -1128,12 +1035,10 @@ async function loadAllData() {
   updateLastRefresh();
   await Promise.allSettled([
     loadTelemetry(),
-    loadLogs(),
+    loadLiveOrders(),
     loadOrders(),
-    loadSessions(),
     loadVenues(),
     fetchBTCPrice(),
-    fetchBlinkBalance(),
   ]);
 }
 
@@ -1146,12 +1051,6 @@ function updateLastRefresh() {
 
 // ── Telemetry ──────────────────────────────────────────────────────────
 async function loadTelemetry() {
-  // Auth events = count of sessions
-  try {
-    const { count: sessCount, error: sessErr } = await sb.from('sessions').select('*', { count: 'exact', head: true });
-    setTile('auth', sessErr ? '—' : sessCount, 'Active sessions in DB', sessErr ? 'warn' : 'ok', sessErr ? 'warn' : 'ok', sessErr ? 'WARN' : 'OK');
-  } catch(e) { setTile('auth', 'ERR', e.message, 'error', 'error', 'ERR'); }
-
   // Earnings from orders
   try {
     const { data, error } = await sb.from('orders').select('commission_gbp,status');
@@ -1160,14 +1059,6 @@ async function loadTelemetry() {
     const settled = (data || []).filter(r => r.status === 'settled').length;
     setTile('earn', '£' + total.toFixed(2), settled + ' settled orders', total > 0 ? 'ok' : 'neutral', total > 0 ? 'ok' : 'info', total > 0 ? 'ACCRUED' : 'PRE-REV');
   } catch(e) { setTile('earn', '£0.00', 'No orders yet', 'neutral', 'info', 'PRE-REV'); }
-
-  // Error stack = voided log entries
-  try {
-    const { count, error } = await sb.from('log_entries').select('*', { count: 'exact', head: true }).eq('voided', true);
-    if (error) throw error;
-    const status = count > 0 ? 'warn' : 'ok';
-    setTile('err', count ?? 0, 'Voided log entries', status, status, count > 0 ? 'WARN' : 'CLEAN');
-  } catch(e) { setTile('err', '—', 'Could not fetch', 'error', 'error', 'ERR'); }
 
   // Geofence hits — on-device only, always 0 in DB (by design)
   setTile('geo', '0', 'On-device only — no server record', 'ok', 'ok', 'ON-DEVICE');
@@ -1347,64 +1238,7 @@ async function fetchBTCPrice() {
   }
 }
 
-// ── Blink Wallet Balance ───────────────────────────────────────────────
-// Calls Blink GraphQL via a Supabase edge function proxy to avoid
-// exposing the BLINK_API_KEY in client-side HTML.
-// Edge function: blink-balance (to be deployed — see CC-24 notes).
-// Falls back to a clear CONFIG state if the function is not yet deployed.
-async function fetchBlinkBalance() {
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) return;
-
-    const res = await fetch(
-      'https://tihgvdokeofnjxjkenmm.supabase.co/functions/v1/blink-balance',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + session.access_token
-        }
-      }
-    );
-
-    if (!res.ok) {
-      // Function not yet deployed — show honest pending state
-      document.getElementById('zbd-val').textContent = '—';
-      document.getElementById('zbd-val').classList.remove('loading');
-      document.getElementById('zbd-meta').textContent = 'blink-balance function not deployed';
-      document.getElementById('zbd-badge').textContent = 'PENDING';
-      document.getElementById('zbd-badge').className = 'tel-badge badge-warn';
-      document.getElementById('tile-zbd').className = 'tel-tile status-warn';
-      return;
-    }
-
-    const j = await res.json();
-    // Expected response: { balanceSats: number, balanceGbp: string }
-    const sats = j?.balanceSats;
-    const gbp  = j?.balanceGbp;
-
-    if (sats != null) {
-      document.getElementById('zbd-val').textContent = sats.toLocaleString('en-GB') + ' sats';
-      document.getElementById('zbd-val').classList.remove('loading');
-      document.getElementById('zbd-meta').textContent = gbp ? '≈ £' + gbp : 'Blink custodial balance';
-      document.getElementById('zbd-badge').textContent = 'LIVE';
-      document.getElementById('zbd-badge').className = 'tel-badge badge-ok';
-      document.getElementById('tile-zbd').className = 'tel-tile status-ok';
-    }
-  } catch(e) {
-    document.getElementById('zbd-val').textContent = '—';
-    document.getElementById('zbd-val').classList.remove('loading');
-    document.getElementById('zbd-meta').textContent = 'Balance fetch error: ' + e.message;
-    document.getElementById('zbd-badge').textContent = 'ERR';
-    document.getElementById('zbd-badge').className = 'tel-badge badge-error';
-    document.getElementById('tile-zbd').className = 'tel-tile status-error';
-  }
-}
-
-// ── Logs ──────────────────────────────────────────────────────────────
-let allLogs = [];
-let activeFilter = 'all';
+// ── Live orders ───────────────────────────────────────────────────────
 
 async function loadLiveOrders() {
   const tbody = document.getElementById('live-order-tbody');
@@ -1447,55 +1281,6 @@ async function loadLiveOrders() {
   }
 }
 
-async function loadLogs() {
-  loadLiveOrders();
-  const { data, error } = await sb.from('log_entries')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(200);
-  allLogs = data || [];
-  renderLogs();
-}
-
-function renderLogs() {
-  const search = document.getElementById('log-search').value.toLowerCase();
-  const filtered = allLogs.filter(row => {
-    const typeMatch = activeFilter === 'all' || (row.entry_type || '').toLowerCase() === activeFilter;
-    const searchMatch = !search ||
-      (row.label || '').toLowerCase().includes(search) ||
-      (row.entry_type || '').toLowerCase().includes(search) ||
-      (row.session_id || '').toLowerCase().includes(search);
-    return typeMatch && searchMatch;
-  });
-
-  document.getElementById('log-count').textContent = filtered.length + ' entries';
-  const body = document.getElementById('log-body');
-  if (!filtered.length) {
-    body.innerHTML = '<div class="log-empty">No entries match the current filter.</div>';
-    return;
-  }
-  body.innerHTML = filtered.map(row => {
-    const ts = row.ts || (row.created_at ? new Date(row.created_at).toLocaleString('en-GB', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—');
-    const type = (row.entry_type || 'system').toLowerCase();
-    const label = row.label || row.notes || '—';
-    return `<div class="log-row">
-      <span class="log-ts">${escHtml(ts)}</span>
-      <span class="log-type ${type}">${escHtml(type)}</span>
-      <span class="log-label">${escHtml(label)}${row.voided ? ' <span style="color:var(--danger)">[VOIDED]</span>' : ''}</span>
-    </div>`;
-  }).join('');
-}
-
-document.querySelectorAll('.log-filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.log-filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter = btn.dataset.filter;
-    renderLogs();
-  });
-});
-document.getElementById('log-search').addEventListener('input', renderLogs);
-
 // ── Orders ────────────────────────────────────────────────────────────
 async function loadOrders() {
   const { data, error } = await sb.from('orders')
@@ -1521,29 +1306,6 @@ async function loadOrders() {
       <td>£${parseFloat(r.commission_gbp||0).toFixed(2)}</td>
       <td>${escHtml(r.payment_processor||'—')}</td>
       <td><span class="status-pill ${pillClass}">${escHtml(status)}</span></td>
-      <td>${created}</td>
-    </tr>`;
-  }).join('');
-}
-
-// ── Sessions ──────────────────────────────────────────────────────────
-async function loadSessions() {
-  const { data, error } = await sb.from('sessions')
-    .select('*')
-    .order('created_at', { ascending: false });
-  const rows = data || [];
-  document.getElementById('sessions-count').textContent = rows.length + ' rows';
-  const tbody = document.getElementById('sessions-tbody');
-  if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-tertiary);padding:1.5rem 1rem;font-family:var(--mono);font-size:0.72rem;">No sessions recorded.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = rows.map(r => {
-    const created = r.created_at ? new Date(r.created_at).toLocaleString('en-GB', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
-    return `<tr>
-      <td class="mono">${escHtml(r.session_id||r.id?.slice(0,12)||'—')}</td>
-      <td>${escHtml(r.site_name||'—')}</td>
-      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(r.notes||'—')}</td>
       <td>${created}</td>
     </tr>`;
   }).join('');
@@ -1576,58 +1338,6 @@ async function loadVenues() {
     <td>${r.session_added ?? '—'}</td>
   </tr>`).join('');
 }
-
-// ── JSON Import ──────────────────────────────────────────────────────
-document.getElementById('json-validate-btn').addEventListener('click', () => {
-  const out = document.getElementById('json-output');
-  const raw = document.getElementById('json-input').value.trim();
-  if (!raw) { out.textContent = 'Empty input.'; out.className = 'json-output error'; return; }
-  try {
-    const parsed = JSON.parse(raw);
-    const keys = Object.keys(parsed).join(', ');
-    out.textContent = '✓ Valid JSON · Keys: ' + keys;
-    out.className = 'json-output ok';
-  } catch(e) {
-    out.textContent = '✗ Invalid JSON: ' + e.message;
-    out.className = 'json-output error';
-  }
-});
-
-document.getElementById('json-import-btn').addEventListener('click', async () => {
-  const out = document.getElementById('json-output');
-  const raw = document.getElementById('json-input').value.trim();
-  let parsed;
-  try {
-    parsed = JSON.parse(raw);
-  } catch(e) {
-    out.textContent = '✗ Invalid JSON: ' + e.message;
-    out.className = 'json-output error';
-    return;
-  }
-  // Required: session_id + entry_type
-  if (!parsed.session_id || !parsed.entry_type) {
-    out.textContent = '✗ Missing required fields: session_id, entry_type';
-    out.className = 'json-output error';
-    return;
-  }
-  out.textContent = 'Inserting…';
-  out.className = 'json-output';
-  const { error } = await sb.from('log_entries').insert([parsed]);
-  if (error) {
-    out.textContent = '✗ Supabase error: ' + error.message;
-    out.className = 'json-output error';
-  } else {
-    out.textContent = '✓ Inserted to log_entries successfully.';
-    out.className = 'json-output ok';
-    await loadLogs();
-  }
-});
-
-document.getElementById('json-clear-btn').addEventListener('click', () => {
-  document.getElementById('json-input').value = '';
-  document.getElementById('json-output').textContent = '';
-  document.getElementById('json-output').className = 'json-output';
-});
 
 // ── Helpers ─────────────────────────────────────────────────────────
 function escHtml(str) {
