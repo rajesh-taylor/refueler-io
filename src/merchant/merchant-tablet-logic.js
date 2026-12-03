@@ -1,8 +1,13 @@
 // ─── CONSTANTS ─────────────────────────────────────────────────────────────
 const SB_URL = 'https://tihgvdokeofnjxjkenmm.supabase.co';
-// SB_KEY hardcoded — anon key, safe to ship in client JS (RLS enforces all access).
+// SB_KEY hardcoded — publishable key, safe to ship in client JS (RLS enforces all access).
 // Key rotation requires a manual edit here. Not a secret.
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpaGd2ZG9rZW9mbmp4amtlbm1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MTY2NDksImV4cCI6MjA5NDE5MjY0OX0.cRb94WeIP8yRfWd9s2XKmq2nqm1ov-sK1df6u8LNUbo';
+const SB_KEY = 'sb_publishable_ZEYvLAbX2KytvLdr7-XV5w_AUBh0jn5';
+// Publishable keys are not JWTs: they go in apikey only, never as a Bearer token.
+// Bearer carries the signed-in user's session token, and is left off without one.
+function sbAuth(token) {
+  return token ? { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } : { 'apikey': SB_KEY };
+}
 const POLL_INTERVAL_MS   = 15000;
 const DARWIN_INTERVAL_MS = 15000;
 
@@ -350,12 +355,12 @@ async function loadOwnerStats() {
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
 
     // Today's stats
     const res = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&created_at=gte.${todayStart.toISOString()}&payment_status=eq.paid&select=amount_gbp`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (res.ok) {
       const rows = await res.json();
@@ -370,7 +375,7 @@ async function loadOwnerStats() {
     // All-time stats (Item 1)
     const resAll = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&status=in.(confirmed,fulfilled)&select=settled_sats`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (resAll.ok) {
       const allRows = await resAll.json();
@@ -385,7 +390,7 @@ async function loadOwnerStats() {
     // Last order timestamp (Item 2)
     const resLast = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&order=created_at.desc&limit=1&select=created_at`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (resLast.ok) {
       const lastRows = await resLast.json();
@@ -586,7 +591,7 @@ async function resolveVenueAndPins(user) {
     if (!token) { console.error('[resolveVenueAndPins] No active session token'); return; }
     const res = await fetch(
       `${SB_URL}/rest/v1/merchant_users_safe?user_id=eq.${encodeURIComponent(user.id)}&select=venue_id,role&limit=1`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) { console.error('[resolveVenueAndPins] merchant_users_safe fetch failed — HTTP', res.status); return; }
     const rows = await res.json();
@@ -606,7 +611,7 @@ async function loadVenueDetails(venueId) {
     if (!token) { console.error('[loadVenueDetails] No session token'); return; }
     const res = await fetch(
       `${SB_URL}/rest/v1/venue_partners?id=eq.${venueId}&select=id,name,address_line1,coords_lat,coords_lng,active,brand_primary,brand_secondary,venue_type,franchise_group_id,logo_url,lightning_address,onchain_address&limit=1`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) { console.error('[loadVenueDetails] venue_partners fetch failed — HTTP', res.status); return; }
     const rows = await res.json();
@@ -722,10 +727,10 @@ async function refreshOrders() {
   if (pollStatus) pollStatus.textContent = 'Refreshing…';
   try {
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
     const res = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&status=in.(pending,in_prep,ready)&order=created_at.asc&limit=50`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const orders = await res.json();
@@ -735,7 +740,7 @@ async function refreshOrders() {
     const todayStart = new Date(); todayStart.setHours(0,0,0,0);
     const todayRes = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&created_at=gte.${todayStart.toISOString()}&select=id`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (todayRes.ok) {
       const todayOrders = await todayRes.json();
@@ -768,10 +773,10 @@ async function markOrderReady(orderId, btn) {
   if (btn) { btn.disabled = true; btn.textContent = 'UPDATING…'; }
   try {
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
     const res = await fetch(`${SB_URL}/rest/v1/merchant_orders?id=eq.${orderId}`, {
       method: 'PATCH',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token,
+      headers: { ...sbAuth(token),
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ status: 'ready', updated_at: new Date().toISOString() })
     });
@@ -802,10 +807,10 @@ async function markOrderReady(orderId, btn) {
 async function dismissOrder(orderId) {
   try {
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
     await fetch(`${SB_URL}/rest/v1/merchant_orders?id=eq.${orderId}`, {
       method: 'PATCH',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token,
+      headers: { ...sbAuth(token),
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ status: 'collected', updated_at: new Date().toISOString() })
     });
@@ -861,10 +866,10 @@ const DARWIN_STATION_LABELS = {
 async function pollDarwin() {
   try {
     const { data: sessionData } = await getSbClient().auth.getSession();
-    const token = sessionData?.session?.access_token || SB_KEY;
+    const token = sessionData?.session?.access_token;
     const res = await fetch(
       `${SB_URL}/rest/v1/rail_signal_current?feed=eq.departure_board_staff&feed_key=eq.FST&select=details,source_updated_at&limit=1`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) { setDarwinConnected(false); return; }
     const rows = await res.json();
@@ -1057,10 +1062,10 @@ async function opsToggleVenueOpen(checked) {
   if (!_venueId) return;
   try {
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
     const res = await fetch(`${SB_URL}/rest/v1/venue_partners?id=eq.${_venueId}`, {
       method: 'PATCH',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token,
+      headers: { ...sbAuth(token),
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ active: checked })
     });
@@ -1133,10 +1138,10 @@ async function saveLightningAddress() {
     // Edge Function (update-lightning-address) is deployed. This is a [R] operation for now.
     // The UI is complete; the Edge Function is scoped for a future short session.
     const session = await getSbClient().auth.getSession();
-    const token = session?.data?.session?.access_token || SB_KEY;
+    const token = session?.data?.session?.access_token;
     const res = await fetch(`${SB_URL}/rest/v1/venue_partners?id=eq.${_venueId}`, {
       method: 'PATCH',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token,
+      headers: { ...sbAuth(token),
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ lightning_address: newAddress })
     });
@@ -1242,7 +1247,7 @@ async function submitWalkinOrder() {
     const itemSummary = notes ? itemName + ' · ' + notes : itemName;
     const res = await fetch(`${SB_URL}/rest/v1/merchant_orders`, {
       method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token,
+      headers: { ...sbAuth(token),
                  'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({
         venue_id: _venueId, status: 'pending', payment_status: 'walkin',
@@ -1278,10 +1283,10 @@ async function loadMenuItems() {
   if (!_venueId) return;
   try {
     const session = await getSbClient().auth.getSession();
-    const token   = session?.data?.session?.access_token || SB_KEY;
+    const token   = session?.data?.session?.access_token;
     const res = await fetch(
       `${SB_URL}/rest/v1/merchant_menu_items?venue_id=eq.${_venueId}&order=category.asc,position.asc,name.asc&select=id,name,price_gbp,category,available,unavailable_since`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) throw new Error('HTTP ' + res.status);
     _menuItems = await res.json();
@@ -1420,12 +1425,12 @@ async function _renderTopItemsToday() {
   if (!_venueId) return;
   try {
     const session = await getSbClient().auth.getSession();
-    const token   = session?.data?.session?.access_token || SB_KEY;
+    const token   = session?.data?.session?.access_token;
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
     const res = await fetch(
       `${SB_URL}/rest/v1/merchant_orders?venue_id=eq.${_venueId}&created_at=gte.${todayStart.toISOString()}&payment_status=eq.paid&select=item_name`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
+      { headers: { ...sbAuth(token) } }
     );
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const rows = await res.json();
@@ -1563,7 +1568,7 @@ async function handleMenuCSV(input) {
 
     const delRes = await fetch(
       `${SB_URL}/rest/v1/merchant_menu_items?venue_id=eq.${_venueId}`,
-      { method: 'DELETE', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Prefer': 'return=minimal' } }
+      { method: 'DELETE', headers: { ...sbAuth(token), 'Prefer': 'return=minimal' } }
     );
     if (!delRes.ok) throw new Error('Delete failed: HTTP ' + delRes.status);
 
@@ -1571,7 +1576,7 @@ async function handleMenuCSV(input) {
       `${SB_URL}/rest/v1/merchant_menu_items`,
       {
         method: 'POST',
-        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        headers: { ...sbAuth(token), 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
         body: JSON.stringify(rows)
       }
     );
@@ -1617,7 +1622,7 @@ async function toggleItemAvailable(id, available) {
       `${SB_URL}/rest/v1/merchant_menu_items?id=eq.${id}`,
       {
         method: 'PATCH',
-        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        headers: { ...sbAuth(token), 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
         body: JSON.stringify({ available })
       }
     );
