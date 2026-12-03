@@ -121,6 +121,25 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 
 ---
 
+### Clean-up-Fuzz-1 (commits 63fa01f…72501c9) — date: 2026-12-03
+**Scope:** the eight Legacy-Keys-2 snags, plus fuzz/property tests for the merchant terminal and rail input paths.
+**Shipped:**
+- **create-order v11 (deployed v13):** BOLT11 no longer stored anywhere (nothing read it; the app takes it from the reply), so `BOLT11_ENCRYPTION_KEY` is unused. Commission from `venue_partners.commission_pct` (migration `20261203_cleanup_fuzz_1_commission_and_invoice.sql`, run by Rajesh in the SQL editor: default 15, 0–50, 20 old encrypted invoices cleared). No live CoinGecko price (5 s, £5k–£500k) = 503; the £85k fallback is gone. Order body checked (UUID venue, £0.01–£500, 2 dp).
+- **verify-pin v3 (v5), update-lightning-address v2 (v4):** PIN must be 4–8 digits; one shared, bounded rate limiter; Lightning addresses must be public domain names (no IPs, localhost, ports, paths).
+- **Rail (rail-signal-poll v13, loadings v8, stations v13):** parsers moved to `parsers.ts`; fixed NaN coords, Infinity/objects as values, null services, `<Station>` matching `<StationList>`, `.` in tag names, `__proto__` keys. Cron checked live after deploy (both feeds 200 at 23:50).
+- **webhook-handler retired:** no Numo tablets, secret never set, and none of its columns exist in `merchant_orders`. Source kept; `svix.ts` hardened and tested. Rajesh deletes it in the dashboard.
+- **Merchant tablet:** customer item names and CSV menu names went into `innerHTML` raw (stored XSS on the tablet). Now escaped via `merchant-tablet-pure.js`; PIN pad digits only; no NaN prices/times.
+- **/dev/:** Blink tile, `sessions` and `log_entries` panels and JSON import removed.
+- **Docs:** test PINs removed from the Master Context. They were the live PINs of the steakhouse test account (checked against the hashes): Rajesh changes them.
+- **Type errors:** rail-signal-poll TS7006 and verify-pin TS7053 fixed; all 7 functions pass `deno check`.
+- **Fuzz suites:** `supabase/functions/tests/` (fast-check 3.23.2, 41 tests, also green at 20,000 runs): `cd supabase/functions/tests && deno task fuzz`.
+- Encryption rule: no encryption left in these functions (the AES-GCM invoice copy is gone rather than re-keyed).
+
+**Carry-forward (Rajesh):** delete `webhook-handler` in the dashboard · change the steakhouse staff + owner PINs · remove the `BOLT11_ENCRYPTION_KEY` secret · dry run Mon 7 Dec now also tests create-order v11 (one test order) and the tablet PIN on verify-pin v5.
+**Carry-forward (code):** tests aren't in CI yet (add a Deno job) · rate limits are still in-memory per instance · DNS names can still point at private IPs (needs a resolve-then-check, or an egress rule).
+
+---
+
 ## Complete session plan — all remaining work
 
 Session counts are estimates. Planning sessions uncounted.
@@ -174,12 +193,12 @@ Session counts are estimates. Planning sessions uncounted.
 - Scoped after CC-66.
 
 ### Ongoing / bundled
-- `car_park_occupancy`: strip from FEEDS array — bundle with next `rail-signal-poll` Edge Function touch.
+- ~~`car_park_occupancy`: strip from FEEDS array~~ — already gone (checked Clean-up-Fuzz-1).
 - `.well-known/assetlinks.json` SHA256 fingerprint: replace placeholder at first signed Android build.
 - `refueler-darwin-bridge` licence decision: bundle with Darwin Push Port session.
 - `CONTRIBUTING.md`: deferred — end of August, all three open-source repos simultaneously.
 - CC-60 partnerships outreach (Aaron): held pending call.
-- **Legacy-Keys-2 snags (3 Dec 2026), for the clean-up and fuzz pass:** `create-order` writes the BOLT11 unencrypted to `orders` beside the encrypted `merchant_orders` copy · commission hardcoded at 15 % · BTC fallback £85,000 (about £40k on 3 Dec) · `webhook-handler` answers 500, `NUMO_WEBHOOK_SECRET` unset (was so before) · `/dev/` Blink tile still shown (function retired) · `/dev/` `sessions` + `log_entries` tables don't exist (404) · test PINs printed in the public `docs/MasterContext_IO_CC105.md` · old type errors in `rail-signal-poll` (`parse`) and `verify-pin` (TS7053).
+- ~~Legacy-Keys-2 snags (3 Dec 2026)~~ — all eight done in Clean-up-Fuzz-1 (3 Dec); Rajesh's leftovers in its entry.
 
 ---
 
