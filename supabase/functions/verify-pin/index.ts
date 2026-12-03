@@ -1,4 +1,4 @@
-// verify-pin v2 — Refueler Edge Function
+// verify-pin v3 — Refueler Edge Function (Clean-up-Fuzz-1: PIN must be 4–8 digits; shared limiter)
 // Verifies staff or owner PIN against bcrypt hash stored in merchant_users.
 // Called by merchant terminal after magic-link auth. verify_jwt: false — JWT validated manually.
 //
@@ -12,6 +12,8 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import bcrypt from 'npm:bcryptjs@2.4.3';
+import { createRateLimiter } from '../_shared/rate-limit.ts';
+import { parsePinRequest, pinColumn } from '../_shared/pin.ts';
 
 // Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
 // until the legacy keys are switched off (14 Dec 2026), then go in step 8.
@@ -24,29 +26,7 @@ const SERVICE_ROLE_KEY  = SECRET_KEYS['default'] ?? Deno.env.get('SUPABASE_SERVI
 const RATE_LIMIT_MAX     = 5;
 const RATE_LIMIT_WINDOW  = 5 * 60 * 1000; // 5 minutes in ms
 
-// In-memory rate limit store: user_id → { count, windowStart }
-const rateLimitStore = new Map<string, { count: number; windowStart: number }>();
-
-function checkRateLimit(userId: string): { allowed: boolean } {
-  const now   = Date.now();
-  const entry = rateLimitStore.get(userId);
-
-  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW) {
-    rateLimitStore.set(userId, { count: 1, windowStart: now });
-    return { allowed: true };
-  }
-
-  if (entry.count >= RATE_LIMIT_MAX) {
-    return { allowed: false };
-  }
-
-  entry.count++;
-  return { allowed: true };
-}
-
-function resetRateLimit(userId: string): void {
-  rateLimitStore.delete(userId);
-}
+const limiter = createRateLimiter(RATE_LIMIT_MAX, RATE_LIMIT_WINDOW);
 
 const corsHeaders = {
   'Access-Control-Allow-Origin':  '*',
@@ -92,8 +72,7 @@ Deno.serve(async (req: Request) => {
   const userId = user.id;
 
   // ── 2. Rate limit check ────────────────────────────────────────────────────
-  const { allowed } = checkRateLimit(userId);
-  if (!allowed) {
+  if (!limiter.check(userId)) {
     return new Response(JSON.stringify({ error: 'Too many attempts' }), {
       status: 429,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -101,7 +80,7 @@ Deno.serve(async (req: Request) => {
   }
 
   // ── 3. Parse request body ──────────────────────────────────────────────────
-  let body: { pin_type?: string; pin?: string };
+  let body: unknown;
   try {
     body = await req.json();
   } catch {
@@ -111,9 +90,8 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const { pin_type, pin } = body;
-
-  if ((pin_type !== 'staff' && pin_type !== 'owner') || typeof pin !== 'string' || pin.length === 0) {
+  const parsed = parsePinRequest(body);
+  if (!parsed) {
     return new Response(JSON.stringify({ error: 'Invalid request' }), {
       status: 400,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -122,7 +100,8 @@ Deno.serve(async (req: Request) => {
 
   // ── 4. Fetch bcrypt hash via service role (bypasses RLS) ──────────────────
   const serviceClient = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
-  const column        = pin_type === 'staff' ? 'staff_pin_bcrypt' : 'owner_pin_bcrypt';
+  const { pin } = parsed;
+  const column        = pinColumn(parsed.pin_type);
 
   const { data: rows, error: dbError } = await serviceClient
     .from('merchant_users')
@@ -137,7 +116,8 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const storedHash: string | null = rows[0][column] ?? null;
+  const row = rows[0] as Record<string, string | null | undefined>;
+  const storedHash: string | null = row[column] ?? null;
 
   if (!storedHash) {
     // bcrypt column not yet seeded for this row — fail safe
@@ -151,7 +131,7 @@ Deno.serve(async (req: Request) => {
   const valid = await bcrypt.compare(pin, storedHash);
 
   if (valid) {
-    resetRateLimit(userId);
+    limiter.reset(userId);
   }
 
   return new Response(JSON.stringify({ valid }), {

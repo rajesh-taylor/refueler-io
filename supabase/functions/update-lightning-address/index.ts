@@ -1,4 +1,4 @@
-// update-lightning-address v1 — Refueler Edge Function
+// update-lightning-address v2 — Refueler Edge Function (Clean-up-Fuzz-1: shared LNURL checks, public domains only)
 // Allows an authenticated merchant (independent_owner) to update their venue's
 // Lightning address from the Owner tab on the merchant terminal.
 //
@@ -22,6 +22,9 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import bcrypt from 'npm:bcryptjs@2.4.3';
+import { checkPayMetaShape, parseLightningAddress } from '../_shared/lnurl.ts';
+import { createRateLimiter } from '../_shared/rate-limit.ts';
+import { PIN_RE } from '../_shared/pin.ts';
 
 // Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
 // until the legacy keys are switched off (14 Dec 2026), then go in step 8.
@@ -35,68 +38,31 @@ const RATE_LIMIT_MAX    = 5;
 const RATE_LIMIT_WINDOW = 5 * 60 * 1000; // 5 minutes in ms
 const LNURL_TIMEOUT_MS  = 5000;
 
-// In-memory rate limit store: user_id → { count, windowStart }
-const rateLimitStore = new Map<string, { count: number; windowStart: number }>();
-
-function checkRateLimit(userId: string): boolean {
-  const now   = Date.now();
-  const entry = rateLimitStore.get(userId);
-
-  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW) {
-    rateLimitStore.set(userId, { count: 1, windowStart: now });
-    return true;
-  }
-
-  if (entry.count >= RATE_LIMIT_MAX) return false;
-  entry.count++;
-  return true;
-}
-
-function resetRateLimit(userId: string): void {
-  rateLimitStore.delete(userId);
-}
+const limiter = createRateLimiter(RATE_LIMIT_MAX, RATE_LIMIT_WINDOW);
 
 // Validate and normalise a Lightning address, then check LNURL-pay step 1 reachability.
 // Returns the normalised address on success; throws a descriptive error on failure.
 async function validateAndCheckAddress(raw: string): Promise<string> {
-  const addr = raw.trim().toLowerCase();
-  const parts = addr.split('@');
-
-  if (parts.length !== 2 || !parts[0] || !parts[1] || !parts[1].includes('.')) {
-    throw new Error('Address must be in user@domain format');
-  }
-
-  const [user, domain] = parts;
+  const { user, domain, address } = parseLightningAddress(raw);
   const metaUrl = `https://${domain}/.well-known/lnurlp/${user}`;
 
-  let meta: Record<string, unknown>;
+  let meta: unknown;
   try {
-    const controller = new AbortController();
-    const timeout    = setTimeout(() => controller.abort(), LNURL_TIMEOUT_MS);
-    const res = await fetch(metaUrl, { signal: controller.signal });
-    clearTimeout(timeout);
-
+    const res = await fetch(metaUrl, { signal: AbortSignal.timeout(LNURL_TIMEOUT_MS) });
     if (!res.ok) {
       throw new Error(`LNURL metadata returned HTTP ${res.status} — address may not exist`);
     }
-
     meta = await res.json();
   } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') {
+    if (err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
       throw new Error(`LNURL check timed out after ${LNURL_TIMEOUT_MS / 1000}s — confirm the address is reachable`);
     }
     throw err;
   }
 
-  if (meta.status === 'ERROR') {
-    throw new Error(`LNURL error from provider: ${meta.reason ?? 'unknown'}`);
-  }
-
-  if (!meta.callback) {
-    throw new Error(`LNURL response from ${domain} has no callback — address may be misconfigured`);
-  }
-
-  return addr;
+  // Same shape checks create-order applies at order time (callback https, sane limits).
+  checkPayMetaShape(meta);
+  return address;
 }
 
 const corsHeaders = {
@@ -130,7 +96,7 @@ Deno.serve(async (req: Request) => {
   const userId = user.id;
 
   // ── 2. Rate limit ────────────────────────────────────────────────────────────
-  if (!checkRateLimit(userId)) {
+  if (!limiter.check(userId)) {
     return json({ error: 'Too many attempts. Wait 5 minutes and try again.' }, 429);
   }
 
@@ -144,10 +110,10 @@ Deno.serve(async (req: Request) => {
 
   const { owner_pin, lightning_address } = body;
 
-  if (typeof owner_pin !== 'string' || owner_pin.length === 0) {
-    return json({ error: 'owner_pin required' }, 400);
+  if (typeof owner_pin !== 'string' || !PIN_RE.test(owner_pin)) {
+    return json({ error: 'owner_pin must be 4–8 digits' }, 400);
   }
-  if (typeof lightning_address !== 'string' || lightning_address.trim().length === 0) {
+  if (typeof lightning_address !== 'string' || lightning_address.trim().length === 0 || lightning_address.length > 320) {
     return json({ error: 'lightning_address required' }, 400);
   }
 
@@ -184,7 +150,7 @@ Deno.serve(async (req: Request) => {
   }
 
   // PIN verified — reset rate limit (mirrors verify-pin v2 behaviour)
-  resetRateLimit(userId);
+  limiter.reset(userId);
 
   // ── 6. Validate and reachability-check the new Lightning address ──────────────
   let normalisedAddress: string;
