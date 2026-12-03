@@ -158,7 +158,7 @@ Pending: S-numo-v31 (numo_navy refs), app display name ("Relay"), Icon-B.
 
 | Email | Role | Notes |
 |---|---|---|
-| `steakhouse@rajeshtaylor.com` | `independent_owner` | venue_id `c476df85` · staff PIN 1234 · owner PIN 8888 |
+| `steakhouse@rajeshtaylor.com` | `independent_owner` | venue_id `c476df85` · staff + owner PINs set (not recorded in this repo) |
 | `moniker@rajeshtaylor.com` | `franchise_hq` | Moniker |
 | `dev@refueler.io` | `admin` | |
 
@@ -225,7 +225,7 @@ The claude.ai refueler.io project memory was exported (127 items, chats 15 Jul �
 
 **Stale docs to refresh (a post-Berlin refueler.io docs session, with Rajesh's input):** `docs/claude.md` v4.9 (CC-70) still says Blink only for beta, commission "flat 6–10%" (chats since: 4–8% of order value, and the rate is explicitly unresolved), Carbon `#1A1A1A` / Paper `#F5F0E8`, `blink-webhook` v6 with Svix (Blink doesn't use Svix; v9–v15 rewrote it), `refueler-multi-core` (now `refueler-legend`), `share.refueler.io` and "Paper default".
 
-**Resolved on import:** btc++ Berlin is 30 Sep – 3 Oct (hackathon 1–3 Oct). Warm Carbon `#1A1917` kept and now the default. `share.refueler.io` dormant. Test PINs in the table above should be changed and masked here (they sit in a public repo; sign-in also needs a magic link to the owner's email).
+**Resolved on import:** btc++ Berlin is 30 Sep – 3 Oct (hackathon 1–3 Oct). Warm Carbon `#1A1917` kept and now the default. `share.refueler.io` dormant. Test PINs removed from this file (Clean-up-Fuzz-1, 3 Dec 2026); they stay in git history, so the test account's PINs are to be changed.
 
 **Privacy page session (queued) — add to its scope:** the cookie section says one strictly necessary cookie and no third-party cookies, but the site also sets the `rs-theme` preference cookie on a theme switch, Stripe.js sets `__stripe_mid` / `__stripe_sid` on Share Plans, and `analytics.js` posts events to `analytics.refueler.io`. Make the page match what runs.
 
