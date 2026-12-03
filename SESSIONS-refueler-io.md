@@ -117,6 +117,7 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 - Retired in the dashboard (Rajesh): `blink-balance`, `blink-webhook`, `bolt11-create-invoice`, `rail-signal-archive`, `match-day-detector`. Their source stays in git.
 
 **Carry-forward:** dry run Mon 7 Dec (incl. tablet PIN + one test order), legacy keys off Mon 14 Dec, step 8 tidy after. Snags under "Ongoing / bundled".
+**Part 2 (same evening):** Status "How it works" reworded (`c8753cc`); /privacy/ discloses Cloudflare's script and its year-long `cf_clearance`, plus the check before payment (`423f5c5`); Supplier watch (`c1c6fb9`); Eleventy 3.1.8 (`bb13dcb`), analytics Worker dev tools (`ef21024`, deploy is Rajesh's), Dependabot #1/#4/#9 closed; Supabase support ticket drafted (Rajesh sends).
 
 ---
 
