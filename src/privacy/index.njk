@@ -20,7 +20,7 @@ permalink: /privacy/index.html
   <div class="hero">
     <h1>Privacy Policy</h1>
     <p class="hero-sub">Refueler keeps the least it can to run its services. This page covers Refueler Share and the refueler.io website.</p>
-    <p class="hero-updated">Last updated <time datetime="2026-12-02">2 Dec 2026</time></p>
+    <p class="hero-updated">Last updated <time datetime="2026-12-03">3 Dec 2026</time></p>
   </div>
 
   <!-- ─── Anchor Navigation ─────────────────────── -->
@@ -160,7 +160,7 @@ permalink: /privacy/index.html
         <p>Two of these periods are set by Cloudflare and can't be shortened: the error counts and the sample of requests.</p>
         <p><strong>Others who play a part:</strong></p>
         <ul>
-          <li><strong>Cloudflare</strong> runs the servers, so it sees your IP address as any host does, and keeps the sample of requests listed above. A VPN hides your IP address from Cloudflare and from us. Before an upload, and before a sign-in email is sent, it runs a short check that you are a person, which reads signals from your browser inside Cloudflare's own frame. It also sends Citizens' sign-in emails; each link works once, for 15 minutes.</li>
+          <li><strong>Cloudflare</strong> runs the servers, so it sees your IP address as any host does, and keeps the sample of requests listed above. A VPN hides your IP address from Cloudflare and from us. Before an upload, before a sign-in email is sent, and before a card payment starts, it runs a short check that you are a person, which reads signals from your browser inside Cloudflare's own frame. It also sends Citizens' sign-in emails; each link works once, for 15 minutes.</li>
           <li><strong>Stripe</strong> takes card payments for paying Citizens only. We never see your card.</li>
           <li><strong>OpenTimestamps</strong> calendar servers receive a one-way fingerprint only if you choose a permanent record (not offered yet). It reveals nothing about your file. They see your IP address as any server does.</li>
         </ul>
@@ -190,8 +190,8 @@ permalink: /privacy/index.html
               </tr>
               <tr>
                 <td><code>__cf_bm</code>, <code>cf_clearance</code></td>
-                <td>Set by Cloudflare, our host, only when it needs to tell people from automated traffic</td>
-                <td><code>__cf_bm</code> 30 minutes; <code>cf_clearance</code> after a check</td>
+                <td>Set by Cloudflare, our host, to tell people from automated traffic. <code>cf_clearance</code> is set when you open a refueler.io page, and is also sent to Share</td>
+                <td><code>__cf_bm</code> 30 minutes unused; <code>cf_clearance</code> a year</td>
               </tr>
               <tr>
                 <td>Stripe's own</td>
@@ -210,7 +210,7 @@ permalink: /privacy/index.html
     <section class="policy-section" id="website" aria-labelledby="label-website">
       <div class="section-label" id="label-website">04 · This website</div>
       <div class="section-body">
-        <p>refueler.io pages, including Share's front page and Plans but never Share itself at share.refueler.io, count visits with our own counter: the page, the site you came from, your country, whether you are on a phone or a computer, the theme, how far you read an article, and whether you went on to Share. It sets no cookie, stores nothing in your browser and keeps no IP address.</p>
+        <p>refueler.io pages, including Share's front page and Plans but never Share itself at share.refueler.io, count visits with our own counter: the page, the site you came from, your country, whether you are on a phone or a computer, the theme, how far you read an article, and whether you went on to Share. It sets no cookie, stores nothing in your browser and keeps no IP address. Cloudflare, our host, also runs a small script of its own on these pages to tell people from automated traffic. It reads signals from your browser and keeps its result in the <code>cf_clearance</code> cookie, which lasts a year and is also sent to Share.</p>
         <p>These pages also load fonts from Google Fonts and Fontshare, which see your IP address as any host does. Share’s Chambers page loads its fonts from Bunny Fonts instead. Share loads its fonts from its own server.</p>
       </div>
     </section>
