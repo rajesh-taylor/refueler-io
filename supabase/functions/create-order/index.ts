@@ -5,6 +5,11 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
+// Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
+// until the legacy keys are switched off (14 Dec 2026), then go in step 8.
+const SECRET_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')
+const PUBLISHABLE_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? '{}')
+
 // ── LNURL-pay: resolve a Lightning address to a BOLT11 invoice ───────────────
 // Step 1: GET https://[domain]/.well-known/lnurlp/[user]  → { callback, minSendable, maxSendable, ... }
 // Step 2: GET [callback]?amount=[millisats]               → { pr, ... }
@@ -74,12 +79,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405 })
 
   const supaUrl  = Deno.env.get('SUPABASE_URL')
-  const supaKey  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-  const anonKey  = Deno.env.get('SUPABASE_ANON_KEY')
+  const supaKey  = SECRET_KEYS['default'] ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  const anonKey  = PUBLISHABLE_KEYS['default'] ?? Deno.env.get('SUPABASE_ANON_KEY')
   const encKey   = Deno.env.get('BOLT11_ENCRYPTION_KEY')
 
-  const missing = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY', 'BOLT11_ENCRYPTION_KEY']
-    .filter(k => !Deno.env.get(k))
+  const missing = Object.entries({ SUPABASE_URL: supaUrl, secret_key: supaKey, publishable_key: anonKey, BOLT11_ENCRYPTION_KEY: encKey })
+    .filter(([, v]) => !v).map(([k]) => k)
   if (missing.length) {
     console.error('[create-order] Missing env vars:', missing)
     return new Response(JSON.stringify({ error: 'Server misconfiguration', missing }), { status: 500, headers: { 'Content-Type': 'application/json' } })

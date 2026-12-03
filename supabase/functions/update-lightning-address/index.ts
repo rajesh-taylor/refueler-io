@@ -23,9 +23,13 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import bcrypt from 'npm:bcryptjs@2.4.3';
 
+// Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
+// until the legacy keys are switched off (14 Dec 2026), then go in step 8.
+const SECRET_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+const PUBLISHABLE_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? '{}');
 const SUPABASE_URL     = Deno.env.get('SUPABASE_URL')!;
-const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
-const SERVICE_ROLE_KEY  = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const SUPABASE_ANON_KEY = PUBLISHABLE_KEYS['default'] ?? Deno.env.get('SUPABASE_ANON_KEY')!;
+const SERVICE_ROLE_KEY  = SECRET_KEYS['default'] ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 const RATE_LIMIT_MAX    = 5;
 const RATE_LIMIT_WINDOW = 5 * 60 * 1000; // 5 minutes in ms

@@ -4,7 +4,36 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
+// Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
+// until the legacy keys are switched off (14 Dec 2026), then go in step 8.
+const SECRET_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')
+const PUBLISHABLE_KEYS: Record<string, string> = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? '{}')
+
+// Manual calls only (Rajesh, by hand): the caller sends the secret key named "ops"
+// in the apikey header. No "ops" key yet = every call refused (fail closed).
+// Deployed with verify_jwt = false: new keys are not JWTs.
+async function isOpsCaller(req: Request): Promise<boolean> {
+  const expected = SECRET_KEYS['ops']
+  if (!expected) return false
+  const enc = new TextEncoder()
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(req.headers.get('apikey') ?? '')),
+    crypto.subtle.digest('SHA-256', enc.encode(expected)),
+  ])
+  const x = new Uint8Array(a), y = new Uint8Array(b)
+  let diff = 0
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i]
+  return diff === 0
+}
+
 Deno.serve(async (req: Request): Promise<Response> => {
+  if (!(await isOpsCaller(req))) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
   if (req.method !== 'GET') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
       status: 405,
@@ -13,7 +42,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const supaUrl = Deno.env.get('SUPABASE_URL')
-  const supaKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  const supaKey = SECRET_KEYS['default'] ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 
   if (!supaUrl || !supaKey) {
     return new Response(JSON.stringify({ error: 'Server misconfiguration' }), {

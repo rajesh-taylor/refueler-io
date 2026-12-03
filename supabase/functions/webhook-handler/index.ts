@@ -21,6 +21,11 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// Legacy-Keys-2 (Dec 2026): new API keys. The legacy env names are a fallback only
+// until the legacy keys are switched off (14 Dec 2026), then go in step 8.
+const SECRET_KEYS: Record<string, string> = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+const PUBLISHABLE_KEYS: Record<string, string> = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+
 // ── Constants ────────────────────────────────────────────────────────────────
 
 const WHSEC_PREFIX = "whsec_";
@@ -119,7 +124,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   // ── Upsert into merchant_orders ───────────────────────────────────────────
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    SECRET_KEYS["default"] ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
   // Idempotency: upsert on eventId — if already processed, succeed silently
