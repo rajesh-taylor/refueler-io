@@ -107,6 +107,19 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 
 ---
 
+### Legacy-Keys-2 (commits c13fba8, 24a0e41, a3be2ec, 76a329b, a73d2f1) — date: 2026-12-03
+**Scope:** Supabase legacy keys, steps 1–4 (plan: refueler-share-private `strategy/docs/hardening/Supabase-Legacy-Keys-plan-2026-11-03.md` §8).
+**Shipped:**
+- Cron → `rail-signal-poll` on the named secret key `cron` (Vault), `verify_jwt=false`, key checked in code. Migration `20261203_legacy_keys_2_cron_secret_key.sql`.
+- Publishable key on every static page; `/merchant/` tablet sends Bearer only with a user token.
+- Deployed source of 8 Edge Functions into `supabase/functions/`, verbatim.
+- 7 functions read `SUPABASE_SECRET_KEYS` / `SUPABASE_PUBLISHABLE_KEYS` (old names as fallback until step 8). `fee-monitor` + both rail syncs need the secret key named `ops` (not yet created; they refuse every call).
+- Retired in the dashboard (Rajesh): `blink-balance`, `blink-webhook`, `bolt11-create-invoice`, `rail-signal-archive`, `match-day-detector`. Their source stays in git.
+
+**Carry-forward:** dry run Mon 7 Dec (incl. tablet PIN + one test order), legacy keys off Mon 14 Dec, step 8 tidy after. Snags under "Ongoing / bundled".
+
+---
+
 ## Complete session plan — all remaining work
 
 Session counts are estimates. Planning sessions uncounted.
@@ -165,6 +178,7 @@ Session counts are estimates. Planning sessions uncounted.
 - `refueler-darwin-bridge` licence decision: bundle with Darwin Push Port session.
 - `CONTRIBUTING.md`: deferred — end of August, all three open-source repos simultaneously.
 - CC-60 partnerships outreach (Aaron): held pending call.
+- **Legacy-Keys-2 snags (3 Dec 2026), for the clean-up and fuzz pass:** `create-order` writes the BOLT11 unencrypted to `orders` beside the encrypted `merchant_orders` copy · commission hardcoded at 15 % · BTC fallback £85,000 (about £40k on 3 Dec) · `webhook-handler` answers 500, `NUMO_WEBHOOK_SECRET` unset (was so before) · `/dev/` Blink tile still shown (function retired) · `/dev/` `sessions` + `log_entries` tables don't exist (404) · test PINs printed in the public `docs/MasterContext_IO_CC105.md` · old type errors in `rail-signal-poll` (`parse`) and `verify-pin` (TS7053).
 
 ---
 
