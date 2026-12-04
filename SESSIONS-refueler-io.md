@@ -127,7 +127,7 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 - **create-order v11 (deployed v13):** BOLT11 no longer stored anywhere (nothing read it; the app takes it from the reply), so `BOLT11_ENCRYPTION_KEY` is unused. Commission from `venue_partners.commission_pct` (migration `20261203_cleanup_fuzz_1_commission_and_invoice.sql`, run by Rajesh in the SQL editor: default 15, 0–50, 20 old encrypted invoices cleared). No live CoinGecko price (5 s, £5k–£500k) = 503; the £85k fallback is gone. Order body checked (UUID venue, £0.01–£500, 2 dp).
 - **verify-pin v3 (v5), update-lightning-address v2 (v4):** PIN must be 4–8 digits; one shared, bounded rate limiter; Lightning addresses must be public domain names (no IPs, localhost, ports, paths).
 - **Rail (rail-signal-poll v13, loadings v8, stations v13):** parsers moved to `parsers.ts`; fixed NaN coords, Infinity/objects as values, null services, `<Station>` matching `<StationList>`, `.` in tag names, `__proto__` keys. Cron checked live after deploy (both feeds 200 at 23:50).
-- **webhook-handler retired:** no Numo tablets, secret never set, and none of its columns exist in `merchant_orders`. Source kept; `svix.ts` hardened and tested. Rajesh deletes it in the dashboard.
+- **webhook-handler retired:** no Numo tablets, secret never set, and none of its columns exist in `merchant_orders`. Source kept; `svix.ts` hardened and tested. Deleted from Supabase 4 Dec.
 - **Merchant tablet:** customer item names and CSV menu names went into `innerHTML` raw (stored XSS on the tablet). Now escaped via `merchant-tablet-pure.js`; PIN pad digits only; no NaN prices/times.
 - **/dev/:** Blink tile, `sessions` and `log_entries` panels and JSON import removed.
 - **Docs:** test PINs removed from the Master Context. They were the live PINs of the steakhouse test account (checked against the hashes): Rajesh changes them.
@@ -135,7 +135,9 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 - **Fuzz suites:** `supabase/functions/tests/` (fast-check 3.23.2, 41 tests, also green at 20,000 runs): `cd supabase/functions/tests && deno task fuzz`.
 - Encryption rule: no encryption left in these functions (the AES-GCM invoice copy is gone rather than re-keyed).
 
-**Carry-forward (Rajesh):** delete `webhook-handler` in the dashboard · change the steakhouse staff + owner PINs · remove the `BOLT11_ENCRYPTION_KEY` secret · dry run Mon 7 Dec now also tests create-order v11 (one test order) and the tablet PIN on verify-pin v5.
+**Done 4 Dec (Rajesh):** `webhook-handler` deleted in the dashboard; all 5 custom secrets deleted (`BOLT11_ENCRYPTION_KEY`, `BLINK_API_KEY`, `BLINK_GRAPHQL_URL`, `BLINK_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`), none read by the 7 live functions.
+
+**Carry-forward (Rajesh):** change the steakhouse staff + owner PINs · revoke the Blink API key in Blink and the old Anthropic key in the Console (deleting the Supabase copy doesn't revoke them) · dry run Mon 7 Dec now also tests create-order v11 (one test order) and the tablet PIN on verify-pin v5.
 **Carry-forward (code):** tests aren't in CI yet (add a Deno job) · rate limits are still in-memory per instance · DNS names can still point at private IPs (needs a resolve-then-check, or an egress rule).
 
 ---
