@@ -135,9 +135,9 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 - **Fuzz suites:** `supabase/functions/tests/` (fast-check 3.23.2, 41 tests, also green at 20,000 runs): `cd supabase/functions/tests && deno task fuzz`.
 - Encryption rule: no encryption left in these functions (the AES-GCM invoice copy is gone rather than re-keyed).
 
-**Done 4 Dec (Rajesh):** `webhook-handler` deleted in the dashboard; all 5 custom secrets deleted (`BOLT11_ENCRYPTION_KEY`, `BLINK_API_KEY`, `BLINK_GRAPHQL_URL`, `BLINK_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`), none read by the 7 live functions.
+**Done 4 Dec (Rajesh):** `webhook-handler` deleted in the dashboard; all 5 custom secrets deleted (`BOLT11_ENCRYPTION_KEY`, `BLINK_API_KEY`, `BLINK_GRAPHQL_URL`, `BLINK_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`), none read by the 7 live functions. Blink and Anthropic keys also revoked at source.
 
-**Carry-forward (Rajesh):** change the steakhouse staff + owner PINs · revoke the Blink API key in Blink and the old Anthropic key in the Console (deleting the Supabase copy doesn't revoke them) · dry run Mon 7 Dec now also tests create-order v11 (one test order) and the tablet PIN on verify-pin v5.
+**Carry-forward (Rajesh):** change the steakhouse staff + owner PINs · dry run Mon 7 Dec now also tests create-order v11 (one test order) and the tablet PIN on verify-pin v5.
 **Carry-forward (code):** tests aren't in CI yet (add a Deno job) · rate limits are still in-memory per instance · DNS names can still point at private IPs (needs a resolve-then-check, or an egress rule).
 
 ---
