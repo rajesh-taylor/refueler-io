@@ -142,6 +142,17 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 
 ---
 
+### Labs-1 — date: 2026-12-08
+**Scope:** a Refueler Labs page for the live side projects.
+**Shipped:**
+- `/labs/` (`src/labs/index.njk`, `assets/css/labs.css`): "Lab projects." — two boxes, The NutPub and toothache.fyi, each with a home-page screenshot (`assets/images/labs/`, taken 8 Dec) that dims on hover and opens the site in a new tab; Alpha chip, two-sentence description for investors and grant makers, "built on" line.
+- Menu: Labs replaces Editorial (Editorial pages stay live and in the sitemap; to be redesigned back later). `/labs/` added to the sitemap allowlist.
+- Share is not on the page: it is a main product, not a lab project.
+
+**Carry-forward:** NutPub footer "A Refueler Labs project" → `https://refueler.io/labs/` (NutPub session). Re-take the screenshots when either home page changes a lot. Change The NutPub's chip when it leaves test money.
+
+---
+
 ## Complete session plan — all remaining work
 
 Session counts are estimates. Planning sessions uncounted.

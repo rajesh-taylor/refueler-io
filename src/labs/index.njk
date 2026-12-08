@@ -1,0 +1,53 @@
+---
+title: "Refueler Labs"
+description: "Refueler Labs projects: The NutPub and toothache.fyi."
+canonical: "https://refueler.io/labs/"
+activePage: labs
+permalink: /labs/index.html
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  {% include "head.njk" %}
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | cssv }}">
+  <link rel="stylesheet" href="{{ '/assets/css/labs.css' | cssv }}">
+</head>
+<body>
+
+  {% include "nav.njk" %}
+
+  <main class="labs">
+    <p class="home-overline"><span class="home-overline-rule"></span>Refueler Labs</p>
+    <h1 class="labs-headline">Lab projects.</h1>
+
+    <div class="labs-grid">
+
+      <article class="labs-card">
+        <a class="labs-shot" href="https://thenutpub.com/" target="_blank" rel="noopener">
+          <img src="/assets/images/labs/thenutpub.jpg" width="800" height="500" alt="The NutPub's home page" loading="lazy">
+          <span class="labs-open">Open thenutpub.com ↗</span>
+        </a>
+        <h2 class="labs-name"><a href="https://thenutpub.com/" target="_blank" rel="noopener">The NutPub</a><span class="stage-chip">Alpha</span></h2>
+        <p class="labs-desc">Ticketing and live streaming where fans pay the artist directly, by card or in Bitcoin. Each payment is locked to the artist's own key, so the platform cannot spend it.</p>
+        <p class="labs-spec">Built on Cashu ecash · Lightning · 402 payments · Nostr · passkeys</p>
+      </article>
+
+      <article class="labs-card">
+        <a class="labs-shot" href="https://toothache.fyi/" target="_blank" rel="noopener">
+          <img src="/assets/images/labs/toothache.jpg" width="800" height="500" alt="toothache.fyi's home page" loading="lazy">
+          <span class="labs-open">Open toothache.fyi ↗</span>
+        </a>
+        <h2 class="labs-name"><a href="https://toothache.fyi/" target="_blank" rel="noopener">toothache.fyi</a><span class="stage-chip">Alpha</span></h2>
+        <p class="labs-desc">Price transparency for London dentistry. More than 7,000 prices across all 33 boroughs, each checked by hand and shown beside the NHS charge. No ads, no money from dentists.</p>
+        <p class="labs-spec">Dated, linked sources · NHS list read weekly · MCP</p>
+      </article>
+
+    </div>
+
+  </main>
+
+  {% include "footer.njk" %}
+
+  <script src="/analytics.js" defer></script>
+</body>
+</html>
