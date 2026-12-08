@@ -149,6 +149,8 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 - Menu: Labs replaces Editorial (Editorial pages stay live and in the sitemap; to be redesigned back later). `/labs/` added to the sitemap allowlist.
 - Share is not on the page: it is a main product, not a lab project.
 
+**Labs-2 (same evening):** Legend moved into Labs as a third card (Research tag; the card shows the holding page's two lines, no screenshot). Menu: Share · Notes · Labs · Editorial · Support · Privacy (Legend out, Editorial back; Legend page highlights Labs). Home row is two boxes, Share · Labs (Legend, Pass and Merchants off until built); home description updated. toothache.fyi footer now links to /labs/ (its own repo).
+
 **Carry-forward:** NutPub footer "A Refueler Labs project" → `https://refueler.io/labs/` (NutPub session). Re-take the screenshots when either home page changes a lot. Change The NutPub's chip when it leaves test money.
 
 ---
