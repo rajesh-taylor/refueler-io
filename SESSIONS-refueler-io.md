@@ -155,6 +155,20 @@ Same rule as refueler-share (H4 Supply-Chain-1). This repo has no CLAUDE.md, so 
 
 ---
 
+### Legend-Copy-Flag — flagged 2026-12-15 from `refueler-legend` (not yet fixed)
+Three Legend strings on refueler.io break Legend's copy rules (`refueler-legend/legend-ux-language.md` §1; claims checked against `legend-threat-model.md`). Rules in short: no "no logs" claim without the structural qualifier; no claim that a single server can't learn anything (v1 splits each lookup between two nodes, but each node sees a prefix and your IP); no present-tense claims for a service that isn't built.
+
+| File | Now | Replace with |
+|---|---|---|
+| `src/labs/index.njk:51` | A Bitcoin block explorer that doesn't record what you look up. | A Bitcoin block explorer that splits each lookup between servers, so none of them sees which address you checked. |
+| `src/legend/index.njk:3` (description) | Query Bitcoin addresses, transactions, and blocks without telling anyone what you're watching. No logs. No tracking. No account. | A Bitcoin block explorer in research. Each lookup is split between servers, so none of them sees which address you checked. No account. |
+| `src/legend/index-spa.njk:3` (description) | same as above | same as above |
+
+Keep as is: the Labs panel "Block explorers are surveillance tools. Legend is the alternative." and the home row's "private Bitcoin lookups".
+Before adding any new Legend string to this site, check it against those two files. Same work as Legend-Claims-1 in `refueler-legend/SESSIONS.md`.
+
+---
+
 ## Complete session plan — all remaining work
 
 Session counts are estimates. Planning sessions uncounted.
