@@ -24,10 +24,11 @@ Rotate through in order, repeat:
 | 2 | **Lord of the Rings / Lord of the Pings** | The hero's journey. Each block a chapter. The ping must be delivered. |
 | 3 | **Harry Potter** | Hogwarts with a Supabase schema. The Dark Arts are someone else's codebase. |
 | 6 | **Red Dwarf** — *Holly on the wall* | Three million years from Earth, the vending machine is still down. |
-| 7 | **Thomas Sheridan / Defeating Demons** | The psychopathic institution dressed as infrastructure. Name it. Route around it. |
 | 8 | **James Bond** | The cycle restarts. Same gadget, new villain. |
 
-**Retired:** The Beatles after Week 4 (30 Oct 2026, Rajesh); Yes Minister after Week 5 (8 Nov 2026; removed 19 Nov 2026, Rajesh). Do not use either again. Week numbers 6–7 stay as above; from Week 8 the cycle is five lenses: Bond → Lord of the Pings → Harry Potter → Red Dwarf → Thomas Sheridan.
+**From Week 8 the cycle is four lenses:** James Bond → Lord of the Pings → Harry Potter → Red Dwarf, then repeat (Week 8 Bond, 9 Pings, 10 Potter, 11 Red Dwarf).
+
+**Retired for good (Rajesh). Never use these again:** The Beatles (30 Oct 2026), Yes Minister (19 Nov 2026), Thomas Sheridan (19 Dec 2026).
 
 Add new lenses as culture demands. Rule: the reference must be *British*, *dry*, and must not require explanation to anyone who grew up watching BBC2 after 9pm.
 
@@ -105,7 +106,8 @@ Lens rotation:
 - **Week 2 / Lord of the Pings:** The fellowship has assembled. Each block is a chapter. Frodo did not have a Supabase free tier to worry about.
 - **Week 3 / Harry Potter:** The castle runs on Cloudflare. The Dark Arts are someone else's codebase. Dumbledore never had to explain RLS to a venue manager.
 - **Week 6 / Red Dwarf:** Three million years from Earth. Holly is on the wall. The vending machine has been down since the Supabase free tier incident. Rimmer has prepared a presentation.
-- **Week 7 / Thomas Sheridan:** The psychopathic institution dressed as infrastructure. Name the pattern. Route around it. The table has read the book.
+- **From Week 8**, repeat these four in the same order: Bond (8), Lord of the Pings (9), Harry Potter (10), Red Dwarf (11), and so on.
+- **Retired, never use:** The Beatles, Yes Minister, Thomas Sheridan. If the week number points to one, use the next lens in the cycle.
 
 ## The Dirty Dozen — the table
 
