@@ -27,7 +27,7 @@ Deno.test("rate limiter matches the model: at most 5 allowed per user per window
     fc.record({ k: fc.constant("check" as const), user: fc.constantFrom("a", "b", "c"), dt: fc.integer({ min: 0, max: 120_000 }) }),
     fc.record({ k: fc.constant("reset" as const), user: fc.constantFrom("a", "b", "c"), dt: fc.constant(0) }),
   );
-  fc.assert(fc.property(fc.array(op, { maxLength: 200 }), (ops) => {
+  fc.assert(fc.property(fc.array(op, { maxLength: 200, size: "max" }), (ops) => {
     let t = 1_000_000;
     const rl = createRateLimiter(MAX, WINDOW, () => t);
     const model = new Map<string, { n: number; start: number }>();

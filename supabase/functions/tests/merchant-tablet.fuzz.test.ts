@@ -24,7 +24,9 @@ Deno.test("order tile: customer text cannot add elements or attributes", () => {
       for (const t of tags) assert(["<div", "<span", "<button"].includes(t), t);
       const onclicks = [...html.matchAll(/onclick="(\w+)\('([^']*)'/g)];
       for (const m of onclicks) assert(/^[0-9a-zA-Z-]*$/.test(m[2]));
-      assert(!html.includes("NaN"));
+      // A customer may type "NaN"; only one we made ourselves is a fault.
+      const typed = Object.values(order).some((v) => typeof v === "string" && v.includes("NaN"));
+      assert(typed || !html.includes("NaN"));
     }), opts);
 });
 

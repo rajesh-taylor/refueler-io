@@ -5,6 +5,6 @@
     "@std/assert": "jsr:@std/assert@1.0.13"
   },
   "tasks": {
-    "fuzz": "deno test --allow-env=FC_RUNS ."
+    "fuzz": "deno test --frozen --cached-only --no-prompt --allow-env=FC_RUNS,FC_SEED ."
   }
 }
