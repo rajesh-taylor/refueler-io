@@ -1,6 +1,7 @@
 # H4b refueler.io supply chain · 5 Nov 2026 — what Share got at H4 (Supply-Chain-1).
 # Install with no package's install script, check every package's registry signature,
-# build the site, test the analytics Worker. Builds only: Cloudflare Pages deploys from
+# build the site, test the analytics Worker; beside it, the Edge Functions' fuzz tests
+# (Fuzz-CI-1, 21 Dec 2026). Builds and tests only: Cloudflare Pages deploys from
 # its own Git connection, the analytics Worker by `npm run deploy` from the Mac.
 name: CI
 
@@ -63,3 +64,37 @@ jobs:
       - name: Analytics Worker tests
         working-directory: refueler-analytics-worker
         run: npm test
+
+  fuzz:
+    name: Edge Function fuzz tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Version and hash move together, by hand.
+      - name: Install Deno 2.8.3 (checked by SHA-256)
+        env:
+          DENO_VERSION: 2.8.3
+          DENO_SHA256: 30455b845ffa6082209c3590269c910ad3b7efdf28c9879afd4006c47ae54197
+        run: |
+          zip="$RUNNER_TEMP/deno.zip"
+          curl -fsSL --retry 3 -o "$zip" "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip"
+          echo "${DENO_SHA256}  ${zip}" | sha256sum -c -
+          unzip -q "$zip" -d "$RUNNER_TEMP/deno"
+          echo "$RUNNER_TEMP/deno" >> "$GITHUB_PATH"
+
+      - name: Install test packages (lock file frozen)
+        working-directory: supabase/functions/tests
+        run: deno install --frozen
+
+      # Fixed seed, no network. Never set FC_SEED here: these logs are public.
+      - name: Fuzz tests
+        working-directory: supabase/functions/tests
+        run: deno task fuzz
