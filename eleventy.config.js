@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { fetchSatoshi } = require("./scripts/fetch-satoshi.js");
 
 module.exports = function (eleventyConfig) {
   // Cache-busting: "/assets/css/home.css" -> "/assets/css/home.css?v=3f9a1c2e"
@@ -10,6 +11,9 @@ module.exports = function (eleventyConfig) {
     const hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
     return `${url}?v=${hash}`;
   });
+
+  // Fonts-Self-Host-1: Satoshi is never committed (licence); each build fetches the official file.
+  eleventyConfig.on("eleventy.before", fetchSatoshi);
 
   // Static assets — copied verbatim to _site/
   eleventyConfig.addPassthroughCopy("src/assets");

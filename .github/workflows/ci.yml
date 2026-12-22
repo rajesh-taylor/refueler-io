@@ -43,8 +43,18 @@ jobs:
       - name: Audit site dependencies (blocks on high/critical)
         run: npm audit --audit-level=high
 
+      # Satoshi's licence keeps it out of git, so a real build fetches it from Fontshare. CI skips
+      # that: a Fontshare outage must not fail a test run. Cloudflare's build never sets this.
       - name: Eleventy build
+        env:
+          SATOSHI_SKIP: '1'
         run: npm run build
+
+      # Fonts-Self-Host-1: no page may load a font from anywhere but this site.
+      - name: Fonts come from this site only
+        env:
+          SATOSHI_SKIP: '1'
+        run: npm run check:fonts
 
       # ── Analytics Worker ──────────────────────────────────────────────
       - name: Install analytics Worker dependencies

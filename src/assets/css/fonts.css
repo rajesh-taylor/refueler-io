@@ -1,0 +1,44 @@
+/* ─── fonts.css — every font on refueler.io, served from this site ───────────
+   Fonts-Self-Host-1 · 22 Dec 2026. Linked by head.njk and by the internal pages. No page may load
+   a font from anywhere else: the CSP in src/_headers blocks it, scripts/check-fonts.js fails CI.
+   DM Sans, IBM Plex Mono, Source Serif 4: the files Google Fonts serves, unmodified, under the SIL
+   Open Font License (OFL-*.txt beside them). Both DM Sans and Source Serif 4 keep their optical-size
+   axis, which shapes the headlines: don't swap in refueler-share's copies, they don't have it.
+   Satoshi: ITF Free Font License v2.0. Never commit it; scripts/fetch-satoshi.js fetches it.
+   A file whose contents change needs a new name: browsers keep these for 30 days.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Satoshi: one file for all weights. The three fixed weights are the ones Fontshare serves, so 600
+   shows as 700, as it always has. */
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 700; font-display: swap; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); }
+
+/* DM Sans */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/dm-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/dm-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 300; font-display: swap; src: url('/assets/fonts/dm-sans-latin-300-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* IBM Plex Mono ("symbols" is box drawing, used by diagrams in the editorial pieces) */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-symbols-400.woff2') format('woff2'); unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-ext-400.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/ibm-plex-mono-latin-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Source Serif 4. The 400 weight is declared only where it is used (privacy.css and one editorial
+   piece): here it would make the bold words in Notes heavier than they are. */
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 300; font-display: swap; src: url('/assets/fonts/source-serif-4-latin-300.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 300; font-display: swap; src: url('/assets/fonts/source-serif-4-latin-300-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Stand-ins shown until the real font arrives: the visitor's own Arial, Georgia or Courier New,
+   scaled to take the same space, so text doesn't move when the fonts swap. Measured in Chromium on
+   a line of our own text. Letters only: symbols keep falling through to the next font.
+   Set text widths in em or px, not ch: a ch is the width of the current font's 0, so a column set in
+   ch changes width when the font arrives. */
+@font-face { font-family: 'Satoshi Fallback'; font-weight: 400; src: local('Arial'); size-adjust: 98%; ascent-override: 103.06%; descent-override: 24.49%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'Satoshi Fallback'; font-weight: 500; src: local('Arial'); size-adjust: 100.88%; ascent-override: 100.12%; descent-override: 23.79%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'Satoshi Fallback'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 96.74%; ascent-override: 104.4%; descent-override: 24.81%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'DM Sans Fallback'; font-weight: 300 500; src: local('Arial'); size-adjust: 102.6%; ascent-override: 96.69%; descent-override: 30.21%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'DM Sans Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 99.76%; ascent-override: 99.43%; descent-override: 31.07%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'Source Serif 4 Fallback'; src: local('Georgia'); size-adjust: 103.83%; ascent-override: 99.77%; descent-override: 32.26%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }
+@font-face { font-family: 'IBM Plex Mono Fallback'; src: local('Courier New'), local('CourierNewPSMT'); size-adjust: 99.98%; ascent-override: 102.52%; descent-override: 27.5%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026; }

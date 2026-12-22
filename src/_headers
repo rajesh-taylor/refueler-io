@@ -1,3 +1,16 @@
+# Fonts-Self-Host-1 (22 Dec 2026): every page takes its fonts and stylesheets from this site only, so
+# no visit reaches a font company. Inline styles stay allowed: pages carry <style> blocks. Must stay
+# the first rule. Where a page below also sets a CSP, Cloudflare joins the two with a comma and the
+# browser enforces both. /merchant/ needs Mapbox's stylesheet, so it removes this one (!) and sets
+# its own. scripts/check-fonts.js checks all of this in CI.
+/*
+  Content-Security-Policy: style-src 'self' 'unsafe-inline'; font-src 'self'
+
+# 30 days: a font file whose contents change gets a new name (src/assets/css/fonts.css).
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 # X5-2 (15 Oct 2026): Share moved to https://share.refueler.io. /share/ is its landing page and
 # /share/signin/ a moved-note; both run share/forward.js first, which carries old links (with the
 # file key after #) to the new address. Scripts-only CSP: forward.js plus refueler.io's own inline
@@ -30,7 +43,7 @@
 # self-hosted in /assets/vendor/. 'unsafe-inline' because these pages carry inline scripts and
 # onclick handlers (moving them to files belongs with H8 Trusted-Types); it still stops any
 # script from another origin. /merchant/ also allows Mapbox GL (pinned v3.3.0 + SRI) and its
-# blob: workers. Only script-src is restricted: fonts, styles and fetches are unchanged.
+# blob: workers. Fonts and styles: the /* rule at the top; fetches are not restricted.
 /investor/
   Content-Security-Policy: script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
@@ -52,7 +65,8 @@
   X-Content-Type-Options: nosniff
 
 /merchant/
-  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://api.mapbox.com; worker-src blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+  ! Content-Security-Policy
+  Content-Security-Policy: style-src 'self' 'unsafe-inline' https://api.mapbox.com; font-src 'self'; script-src 'self' 'unsafe-inline' https://api.mapbox.com; worker-src blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
 

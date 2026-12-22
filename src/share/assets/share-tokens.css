@@ -33,11 +33,11 @@
   --link-box-bg:     rgba(245,240,232,0.05);
 
   --radius:          6px;
-  --mono:            'IBM Plex Mono', monospace;
-  --sans:            'DM Sans', sans-serif;
-  --display:         'Satoshi', 'DM Sans', sans-serif;
-  --heading:         'Satoshi', 'DM Sans', sans-serif;
-  --serif:           'Source Serif 4', Georgia, serif;
+  --mono:            'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+  --sans:            'DM Sans', 'DM Sans Fallback', sans-serif;
+  --display:         'Satoshi', 'Satoshi Fallback', 'DM Sans', sans-serif;
+  --heading:         'Satoshi', 'Satoshi Fallback', 'DM Sans', sans-serif;
+  --serif:           'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
 
   /* Token aliases — DESIGN-TOKENS.md canonical names */
   --accent:          var(--gold);

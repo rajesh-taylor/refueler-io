@@ -59,10 +59,10 @@
   --text-tertiary:      var(--fg-subtle);
 
   /* Font aliases — single vocabulary, all surfaces */
-  --font-heading:       'Satoshi', 'DM Sans', sans-serif;
-  --font-sans:          'DM Sans', sans-serif;
-  --font-serif:         'Source Serif 4', Georgia, serif;
-  --font-mono:          'IBM Plex Mono', monospace;
+  --font-heading:       'Satoshi', 'Satoshi Fallback', 'DM Sans', sans-serif;
+  --font-sans:          'DM Sans', 'DM Sans Fallback', sans-serif;
+  --font-serif:         'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
+  --font-mono:          'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
 
   /* Structural */
   --radius-card:        10px;

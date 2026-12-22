@@ -20,7 +20,7 @@
 
 /* ── Overline ──────────────────────────────────────────────────────── */
 .home-overline {
-  font-family: 'Satoshi', 'DM Sans', sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-size: 0.65rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.16em !important;
@@ -132,7 +132,7 @@
 }
 
 .home-cap-label {
-  font-family: 'Satoshi', 'DM Sans', sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -142,7 +142,7 @@
 }
 
 .home-cap-desc {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: clamp(17px, 1.75vw, 20px) !important;
   font-weight: 400 !important;
   line-height: 1.45 !important;

@@ -46,3 +46,7 @@ editorial/*-spec-*.md
 _site/
 refueler-app
 terminals/numo-fork
+
+# Satoshi: its licence allows serving it from our own site, never publishing it in a repository.
+# scripts/fetch-satoshi.js fetches the official file at each build.
+src/assets/fonts/Satoshi-*

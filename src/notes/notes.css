@@ -36,14 +36,14 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: 0.875rem;
-  max-width: 28ch;
+  max-width: 19.734em;   /* 28ch */
 }
 .section-standfirst {
   font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.7;
   color: var(--fg-muted);
-  max-width: 52ch;
+  max-width: 26.676em;   /* 52ch */
 }
 
 /* ── Card grid ── */
@@ -158,7 +158,7 @@
 
 .article-header {
   padding: 2.5rem 0 2.25rem;
-  max-width: 68ch;
+  max-width: 46.321em;   /* 68ch */
   border-bottom: var(--border-weight) solid var(--border);
   margin-bottom: 3rem;
 }
@@ -194,7 +194,7 @@
   letter-spacing: -0.025em;
   color: var(--fg);
   margin-bottom: 1.25rem;
-  max-width: 22ch;
+  max-width: 15.506em;   /* 22ch */
 }
 
 .article-standfirst {
@@ -203,7 +203,7 @@
   line-height: 1.7;
   color: var(--fg-muted);
   margin-bottom: 1.5rem;
-  max-width: 56ch;
+  max-width: 28.195em;   /* 56ch */
 }
 
 .article-meta {
@@ -225,7 +225,7 @@
 
 /* ── Article body ── */
 .article-body {
-  max-width: 68ch;
+  max-width: 34.237em;   /* 68ch */
   font-family: var(--font-serif);
   font-size: 1.125rem;
   line-height: 1.8;
@@ -602,7 +602,7 @@
   background: var(--surface);
   border: var(--border-weight) solid var(--border);
   border-radius: var(--radius-card);
-  max-width: 68ch;
+  max-width: 34.237em;   /* 68ch */
 }
 .cta-label {
   font-family: var(--font-heading);

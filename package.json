@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "eleventy",
+    "check:fonts": "node scripts/check-fonts.js",
     "dev": "eleventy --serve --port=8080"
   },
   "devDependencies": {
