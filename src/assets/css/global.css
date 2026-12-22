@@ -506,3 +506,15 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
   /* The wordmark already names the section ("Refueler / Legend"): don't repeat it (F-15) */
   .site-header.has-wordmark-section .site-nav a.active { display: none; }
 }
+
+/* ─── Narrow phones — tighten, then drop the section name below 360px ─────── */
+@media (max-width: 374px) {
+  .site-header { padding: 0 20px; }
+  .site-nav { gap: 0.5rem; }
+}
+@media (max-width: 359px) {
+  /* No room for it beside the menu and theme buttons; the open menu still marks the page */
+  .site-nav a.active,
+  .wordmark-divider,
+  .wordmark-section { display: none; }
+}
