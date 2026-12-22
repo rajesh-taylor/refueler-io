@@ -1,0 +1,189 @@
+---
+title: "What a block explorer learns when you look up a Bitcoin address · Refueler Notes"
+description: "The chain is public. Which Bitcoin addresses you watch and when, doesn't have to be."
+canonical: "https://refueler.io/notes/what-your-block-explorer-knows-about-you/"
+activePage: notes
+permalink: /notes/what-your-block-explorer-knows-about-you/index.html
+# Notes list: drives the /notes/ card and /notes/latest.json
+cardTitle: "What a block explorer learns when you look up a Bitcoin address"
+summary: "The chain is public. Which Bitcoin addresses you watch and when, doesn't have to be."
+topics: ["Bitcoin", "Privacy", "Legal"]
+date: 2026-12-22
+readTime: "5 min"
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{% include "head.njk" %}
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="{{ '/notes/notes.css' | cssv }}" as="style">
+<link rel="preload" href="/notes/notes.js" as="script">
+<link rel="stylesheet" href="{{ '/notes/notes.css' | cssv }}">
+</head>
+<body>
+
+{% include "nav.njk" %}
+
+{#- Linked from elsewhere, keep these ids stable: #but-i-use-tor, #what-deleting-logs-can-and-can-t-do. -#}
+
+<div class="article-wrap">
+
+  <p class="breadcrumb">
+    <a href="/notes/">Notes</a><span class="breadcrumb-sep">/</span>Bitcoin · Privacy · Legal
+  </p>
+
+  <header class="article-header">
+    <div class="article-eyebrow">
+      <span>Bitcoin</span>
+      <span class="eyebrow-dot"></span>
+      <span>Privacy</span>
+      <span class="eyebrow-dot"></span>
+      <span>Legal</span>
+    </div>
+    <h1 class="article-title">What a block explorer learns when you look up a Bitcoin address</h1>
+    <p class="article-standfirst">The chain is public. Which Bitcoin addresses you watch and when, doesn't have to be.</p>
+    <div class="article-meta">
+      <span>December 2026</span>
+      <span class="meta-dot"></span>
+      <span>5 min read</span>
+    </div>
+  </header>
+
+  <article class="article-body">
+
+    <p>Every time you look up a Bitcoin address on a public block explorer, you tell that server which Bitcoin addresses you're watching. It doesn't prove you own them. It doesn't need to.</p>
+
+    <h2 id="what-one-lookup-sends">What one lookup sends</h2>
+
+    <p>When you paste a Bitcoin address into a block explorer, it usually becomes part of the page's web address: <code>explorer.example/address/bc1q…</code>. Your browser sends that request to the explorer's server. With it go your IP address, the time and the browser you use.</p>
+
+    <p>Every web server receives this. Most write it down by default, one line per request, in a file called an access log. Whether that file is kept for an hour, ten days or for good is the operator's choice. From outside, you can't check which.</p>
+
+    <h2 id="why-a-list-is-worse-than-one-bitcoin-address">Why a list is worse than one Bitcoin address</h2>
+
+    <p>You rarely look up just one. You check your own wallet, your savings, perhaps a relative's or a client's. The lookups arrive one after another, from the same IP address, minutes apart. The server doesn't need your name or proof of who owns what to see that these Bitcoin addresses are watched together, from one connection.</p>
+
+    <p>Picture an accountancy practice checking forty client Bitcoin addresses every Monday morning. If one of them is ever tied to a name, through an exchange withdrawal or a court filing, the other thirty-nine come with it.</p>
+
+    <h2 id="when-it-matters-most">When it matters most</h2>
+
+    <p>When a wallet maker gets its random number generation wrong, its customers rush to check their balances haven't been swept. Each one looks up their Bitcoin addresses at the moment those coins are most at risk.</p>
+
+    <p>It happened this year. From March 2021, a firmware fault in Coldcard hardware wallets meant that new keys came from a weak software random number generator, not the device's own hardware one. The Mk2 and Mk3 were hit hardest. By the maker's estimate, their keys had about 40 bits of randomness where 128 were intended: roughly a trillion possibilities, few enough for a computer to try.</p>
+
+    <p>The thefts began on 29 July 2026. By mid-August, one count had reached about 1,779 BTC, from more than 8,600 Bitcoin addresses. The maker says there is no confirmed total.<sup class="fn-ref" id="ref-coldcard"><a href="#fn-coldcard">1</a></sup></p>
+
+    <h2 id="but-i-use-tor">But I use Tor</h2>
+
+    <p>Tor does one job well: it hides who is asking.</p>
+
+    <p>It wraps your request in three layers of encryption and passes it through three relays. Each relay removes one layer and knows only the step before it and the step after it.</p>
+
+    <ul class="note-list">
+      <li>Your internet provider (ISP) sees that you use Tor, and when. It doesn't see which site you visit.</li>
+      <li>The explorer sees a request from a Tor relay, not from your home, your office or your phone.</li>
+      <li>If the explorer has a .onion address, the request never leaves the Tor network at all.</li>
+    </ul>
+
+    <p>What Tor can't do is change the question. The Bitcoin address still arrives at the explorer, along with the time. Tor also reuses the same route for about ten minutes,<sup class="fn-ref" id="ref-tor"><a href="#fn-tor">2</a></sup> so the Bitcoin addresses you check in one sitting can still arrive as a group.</p>
+
+    <p>Tor hides who is asking. It was never built to hide what is asked.</p>
+
+    <h2 id="and-a-vpn-that-changes-country-every-time">And a VPN that changes country every time?</h2>
+
+    <p>A VPN hides your IP address from the explorer too, but one company carries all your traffic and sees your IP address and every site you visit; multi-hop keeps that from outsiders, not from the company. Changing country for each lookup stops the explorer grouping your lookups by IP address, but not by timing or by your browser, and the Bitcoin address still arrives every time. Paying for the VPN without ID keeps your name off its records, not your IP address off its servers, so the trust simply moves from the explorer's logs to the VPN's.</p>
+
+    <p>Some VPNs have shown that promise holding. In April 2023, Swedish police arrived at Mullvad's office with a search warrant to take customer data, and left with nothing, because none are kept.<sup class="fn-ref" id="ref-mullvad"><a href="#fn-mullvad">3</a></sup></p>
+
+    <h2 id="who-sees-what">Who sees what</h2>
+
+    <div class="table-wrap">
+      <table class="data-table stack-table" aria-label="Who sees what">
+        <thead>
+          <tr><th></th><th>Public explorer</th><th>VPN</th><th>Tor</th><th>Your own explorer</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ISP</td>
+            <td data-label="Public explorer">the explorer, the times</td>
+            <td data-label="VPN">the VPN, the times</td>
+            <td data-label="Tor">Tor, the times</td>
+            <td data-label="Your own explorer">new blocks</td>
+          </tr>
+          <tr>
+            <td>VPN provider</td>
+            <td data-label="Public explorer">–</td>
+            <td data-label="VPN">your IP address, the explorer, the times</td>
+            <td data-label="Tor">–</td>
+            <td data-label="Your own explorer">–</td>
+          </tr>
+          <tr>
+            <td>Block explorer</td>
+            <td data-label="Public explorer">Bitcoin addresses, the times, your IP address</td>
+            <td data-label="VPN">Bitcoin addresses, the times, the VPN's IP address</td>
+            <td data-label="Tor">Bitcoin addresses, the times</td>
+            <td data-label="Your own explorer">only you</td>
+          </tr>
+          <tr>
+            <td>To name you</td>
+            <td data-label="Public explorer">orders to the explorer and your ISP</td>
+            <td data-label="VPN">orders to the explorer, the VPN and your ISP, if the VPN kept logs</td>
+            <td data-label="Tor">more than a court order</td>
+            <td data-label="Your own explorer">nothing to ask for</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="stack-legend">The explorer never knows your name. A court order to it returns what it kept; a second order to your ISP turns an IP address into a name.</p>
+
+    <h2 id="what-deleting-logs-can-and-can-t-do">What deleting logs can and can't do</h2>
+
+    <p>Some explorers publish how long they keep their logs, and some keep them for days, not years. That is better practice.</p>
+
+    <p>It is still a promise about what the operator chooses to do. You can't check it from outside. And it only covers the past. The law can require a service to start keeping records from now on, <span class="shimmer">and forbid it to say so.</span></p>
+
+    <ul class="note-list">
+      <li>In the UK, the Investigatory Powers Act 2016 lets the Secretary of State, with a judicial commissioner's approval, require a "telecommunications operator", a term the Act defines broadly, to keep communications data for up to twelve months. The operator must not disclose that the notice exists without the Secretary of State's permission.<sup class="fn-ref" id="ref-ipa"><a href="#fn-ipa">4</a></sup></li>
+      <li>In the US, a court order under 18 U.S.C. § 3123 can require a provider to record connection details from now on, for up to sixty days at a time, renewable. The order is sealed, and the provider must not disclose it unless the court allows it.<sup class="fn-ref" id="ref-penreg"><a href="#fn-penreg">5</a></sup></li>
+    </ul>
+
+    <p>A deletion policy has no answer to that, because the Bitcoin addresses keep arriving every day.</p>
+
+    <p>So the question isn't how long an explorer keeps your lookups. It's whether your Bitcoin addresses need to reach anyone else's server at all.</p>
+
+    <h2 id="what-you-can-do-today">What you can do today</h2>
+
+    <ul class="note-list">
+      <li><strong>Run your own explorer.</strong> Umbrel, Start9 and other home-node systems offer the Mempool app, which runs on your own node. To look up Bitcoin addresses it also needs an indexer, such as electrs or Fulcrum. With both on your own hardware, your lookups stay there.</li>
+      <li><strong>Don't check everything in one sitting.</strong> Between unrelated sets of Bitcoin addresses, start a new Tor identity, or come back later.</li>
+    </ul>
+
+    <p>Tor hides who is asking. Nothing on a public explorer hides what was asked.</p>
+
+    <aside class="key-card"><p>In theory, a company could be ordered to start recording your lookups, and ordered not to tell you. I found no case of it happening to a block explorer. But then, there's no way of knowing.</p></aside>
+
+    <p>Research, going back to 1995, shows how to ask a server for one item without the server learning which item you asked for. It's being studied.</p>
+
+    <section class="fn-list">
+      <h2 id="sources">Sources</h2>
+      <ol>
+        <li id="fn-coldcard">Coinkite, the maker of Coldcard, <a href="https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf">Seed-Generation Incident Postmortem</a>, 23 November 2026. The count is Galaxy Research's, 14 August 2026, as quoted there. See also Fieldfisher, <a href="https://www.fieldfisher.com/en/insights/coinkite-coldcard-hack-what-victims-need-to-know">Coldcard hack: what happened and what victims can do to recover</a>, 13 August 2026, which gives the earlier figures. <a href="#ref-coldcard" aria-label="Back to text">↩</a></li>
+        <li id="fn-tor">Tor Project, <a href="https://support.torproject.org/about-tor/how-tor-works/path-selection/">Tor path selection</a>: ten minutes for new connections, while the route works. A connection that stays open keeps its route. <a href="#ref-tor" aria-label="Back to text">↩</a></li>
+        <li id="fn-mullvad">Mullvad, <a href="https://mullvad.net/en/blog/mullvad-vpn-was-subject-to-a-search-warrant-customer-data-not-compromised">Mullvad VPN was subject to a search warrant. Customer data not compromised</a>, 20 April 2023. <a href="#ref-mullvad" aria-label="Back to text">↩</a></li>
+        <li id="fn-ipa"><a href="https://www.legislation.gov.uk/ukpga/2016/25/contents">Investigatory Powers Act 2016</a>, sections 87 (retention notices), 95 (no disclosure) and 261 (definitions), as amended in 2024. <a href="#ref-ipa" aria-label="Back to text">↩</a></li>
+        <li id="fn-penreg"><a href="https://www.law.cornell.edu/uscode/text/18/3123">18 U.S.C. § 3123</a>, subsections (c) (sixty days) and (d) (sealing and non-disclosure). <a href="#ref-penreg" aria-label="Back to text">↩</a></li>
+      </ol>
+    </section>
+
+  </article>
+
+</div><!-- /article-wrap -->
+
+{% include "footer.njk" %}
+
+<script src="/notes/notes.js"></script>
+<script src="/analytics.js" defer></script>
+</body>
+</html>

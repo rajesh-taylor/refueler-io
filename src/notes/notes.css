@@ -517,6 +517,84 @@
 /* A table of sentences: the first column wraps instead of scrolling on a phone. */
 .data-table-wrap td:first-child { white-space: normal; }
 
+/* ── Article parts (Notes: block explorer, 22 Dec 2026) ── */
+/* Linked headings and footnotes stop below the sticky header. */
+.article-body h2[id], .article-body .fn-list li, .article-body .fn-ref { scroll-margin-top: 5rem; }
+
+.article-body .note-list { margin-bottom: 1.5em; padding-left: 1.25em; }
+.article-body .note-list li { margin-bottom: 0.6em; }
+
+.article-body code { overflow-wrap: anywhere; }
+
+/* A key point in a card: square box, gold left edge in Carbon. */
+.article-body .key-card {
+  margin: 2.25rem 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  border: var(--border-weight) solid var(--border);
+  border-left: 2px solid var(--fg);
+}
+[data-theme="carbon"] .article-body .key-card { border-left-color: var(--accent); }
+.article-body .key-card p { margin: 0; }
+
+/* Shimmer: one low-key gold pass across a phrase (1.5 s), then 4.5 s at rest. */
+.article-body .shimmer {
+  color: transparent;
+  background: linear-gradient(100deg, var(--fg) 42%, var(--accent) 50%, var(--fg) 58%) 96% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: note-shine 6s linear infinite;
+}
+@keyframes note-shine {
+  0%, 75% { background-position: 96% 0; }
+  99.9%   { background-position: 4% 0; }
+  100%    { background-position: 96% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-body .shimmer { animation: none; background: none; color: inherit; }
+}
+/* Browsers don't print backgrounds, which would leave the phrase blank. */
+@media print {
+  .article-body .shimmer { animation: none; background: none; color: inherit; }
+}
+
+/* A table of short phrases. On phones each row is one block, with the column name
+   (data-label) above each cell. */
+.article-body .stack-table th,
+.article-body .stack-table td { white-space: normal; padding-left: 0.75rem; padding-right: 0.75rem; }
+.article-body .stack-table td { font-family: var(--font-sans); }
+.article-body .stack-table td:first-child { font-family: var(--font-heading); }
+@media (max-width: 640px) {
+  .article-body .stack-table thead { display: none; }
+  .article-body .stack-table tr { display: block; padding: 0.4rem 0; border-bottom: var(--border-weight) solid var(--border); }
+  .article-body .stack-table tr:last-child { border-bottom: 0; }
+  .article-body .stack-table td { display: block; border: 0; padding: 0.4rem 1rem; }
+  .article-body .stack-table td:first-child { font-size: 0.9375rem; font-weight: 600; }
+  .article-body .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    margin-bottom: 0.15rem;
+  }
+}
+.article-body .stack-legend {
+  margin-top: -1.25rem;
+  font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.6; color: var(--fg-muted);
+}
+
+/* Footnotes */
+.article-body .fn-ref { margin-left: 1px; font-size: 0.7em; line-height: 0; }
+.article-body .fn-ref a { text-decoration: none; }
+.article-body .fn-list ol { padding-left: 1.25rem; font-size: 0.875rem; line-height: 1.55; }
+.article-body .fn-list li { margin-bottom: 0.5rem; overflow-wrap: break-word; }
+
 /* ── Article CTA strip ── */
 .article-cta {
   margin-top: 3rem;
