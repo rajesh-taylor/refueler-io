@@ -36,10 +36,20 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/_includes/");
 
   // Notes — every src/notes/<slug>/index.njk is an article, newest first.
-  // Feeds the /notes/ cards and /notes/latest.json (Share receiver card).
+  // Feeds the /notes/ cards.
   eleventyConfig.addCollection("notes", (api) =>
     api.getFilteredByGlob("src/notes/*/index.njk").sort((a, b) => b.date - a.date)
   );
+  // /notes/latest.json is the card people see after a Share download. It shows the one article with
+  // `shareCard: true` in its front matter, not the newest (Rajesh, 22 Dec 2026). To change it, move
+  // that line to another article. None or two stops the build, so the live card stays as it was.
+  eleventyConfig.addFilter("shareCardNote", (notes) => {
+    const picked = notes.filter((n) => n.data.shareCard === true);
+    if (picked.length !== 1) {
+      throw new Error(`shareCard: true must be on exactly one note, found ${picked.length}`);
+    }
+    return picked[0];
+  });
   eleventyConfig.addFilter("monthYear", (d) =>
     d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
   );

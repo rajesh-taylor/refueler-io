@@ -2,7 +2,7 @@
 permalink: /notes/latest.json
 eleventyExcludeFromCollections: true
 ---
-{%- set note = collections.notes | first -%}
+{%- set note = collections.notes | shareCardNote -%}
 {
   "schema": "notes-latest.v1",
   "title": {{ note.data.cardTitle | dump | safe }},

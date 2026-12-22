@@ -19,8 +19,8 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 
-# Newest Notes article, read by the Share receiver card (cross-origin from share.refueler.io since X5-2). Short cache so a
-# new article shows within minutes. Pages serves .json as application/json.
+# The Notes article marked shareCard: true, read by the Share receiver card (cross-origin from share.refueler.io since X5-2). Short cache so a
+# change shows within minutes. Pages serves .json as application/json.
 /notes/latest.json
   Cache-Control: public, max-age=300
   X-Content-Type-Options: nosniff
