@@ -440,6 +440,17 @@ main {
   .data-table th, .data-table td { padding: 10px 8px 10px 0; }
 }
 
+/* Narrow phones: a little less room between columns, so the four-column table fits the screen. */
+@media (max-width: 400px) {
+  .data-table th, .data-table td { padding-right: 5px; }
+}
+@media (max-width: 374px) {
+  .data-table td { font-size: 13px; }
+}
+@media (max-width: 350px) {
+  .data-table th, .data-table td { overflow-wrap: anywhere; }
+}
+
 /* ── Last updated — under the opening sentence (OSA-Copy-1, 25 Oct 2026).
    The monthly re-check lives in the calendar, not on the page. */
 .hero-updated {
