@@ -22,13 +22,22 @@ permalink: /legend/index.html
 
       <span class="legend-wordmark">Legend</span>
 
-      <p class="legend-hero">Block explorers are surveillance tools.</p>
-<p class="legend-hero legend-hero--second">Legend is the alternative.</p>
+      <p class="legend-hero">A block explorer learns which Bitcoin addresses you're watching.</p>
+      <p class="legend-hero legend-hero--second">Legend is research into one that doesn't.</p>
 
-      <p class="legend-launch">
-        In research. Follow progress in
-        <a href="/notes/" class="legend-notes-link">Notes</a>&thinsp;→
-      </p>
+      <p class="legend-launch">In research. Not built yet.</p>
+
+      {#- Fills itself, oldest first, from notes with `series: legend` in their front matter. #}
+      <section class="legend-reading" aria-labelledby="legend-reading-title">
+        <h2 class="legend-reading-title" id="legend-reading-title">Read so far</h2>
+        <ul class="legend-reading-list">
+          {%- for note in collections.notes | reverse %}
+          {%- if note.data.series == "legend" %}
+          <li><a href="{{ note.url }}" class="legend-notes-link">{{ note.data.cardTitle }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </section>
 
     </div>
   </main>

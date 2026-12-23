@@ -1,0 +1,228 @@
+---
+title: "Checking a client's Bitcoin: what your firm tells the server · Refueler Notes"
+description: "A lookup from the office doesn't just show a Bitcoin address. It shows who is watching it."
+canonical: "https://refueler.io/notes/checking-client-bitcoin-what-your-firm-tells-the-server/"
+activePage: notes
+permalink: /notes/checking-client-bitcoin-what-your-firm-tells-the-server/index.html
+# Notes list: drives the /notes/ card
+cardTitle: "Checking a client's Bitcoin: what your firm tells the server"
+summary: "A lookup from the office doesn't just show a Bitcoin address. It shows who is watching it."
+topics: ["Bitcoin", "Privacy", "Professional practice"]
+date: 2026-12-23
+readTime: "8 min"
+# Hidden: lists this note under "Read so far" on /legend/. Never shown on the note.
+series: legend
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{% include "head.njk" %}
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="{{ '/notes/notes.css' | cssv }}" as="style">
+<link rel="preload" href="/notes/notes.js" as="script">
+<link rel="stylesheet" href="{{ '/notes/notes.css' | cssv }}">
+</head>
+<body>
+
+{% include "nav.njk" %}
+
+<div class="article-wrap">
+
+  <p class="breadcrumb">
+    <a href="/notes/">Notes</a><span class="breadcrumb-sep">/</span>Bitcoin · Privacy · Professional practice
+  </p>
+
+  <header class="article-header">
+    <div class="article-eyebrow">
+      <span>Bitcoin</span>
+      <span class="eyebrow-dot"></span>
+      <span>Privacy</span>
+      <span class="eyebrow-dot"></span>
+      <span>Professional practice</span>
+    </div>
+    <h1 class="article-title">Checking a client's Bitcoin: what your firm tells the server</h1>
+    <p class="article-standfirst">A lookup from the office doesn't just show a Bitcoin address. It shows who is watching it.</p>
+    <div class="article-meta">
+      <span>December 2026</span>
+      <span class="meta-dot"></span>
+      <span>8 min read</span>
+    </div>
+  </header>
+
+  <article class="article-body">
+
+    <p>Every Monday morning, an accountancy practice checks forty client Bitcoin addresses on a public block explorer from their office.</p>
+
+    <p>They have a reason to. In November 2025 HMRC wrote to agents who had filed inheritance tax returns, reminding them that cryptoassets count as property and asking them to check with their clients whether they hold any.<sup class="fn-ref" id="ref-hmrc"><a href="#fn-hmrc">1</a></sup> The letter doesn't say how to confirm what a client holds.</p>
+
+    <p>If a custodian looks after a client's Bitcoin, the firm can ask it for a statement. Most family offices that hold crypto use one.<sup class="fn-ref" id="ref-ubs"><a href="#fn-ubs">2</a></sup> This piece is about the other clients: the ones who hold their own keys, and whose firm looks up their Bitcoin addresses itself.</p>
+
+    <p><a href="/notes/what-your-block-explorer-knows-about-you/">The first piece in this series</a> showed what one lookup sends: the Bitcoin address, the time, your IP address and your browser. From a firm, it tells the server more: who is watching, that the Bitcoin address is a client's, and which clients go together.</p>
+
+    <h2 id="your-ip-address-names-the-firm">Your IP address names the firm</h2>
+
+    <p>An explorer never knows a name. It sees an IP address. To turn an IP address into a name, someone has to send a second order, to the internet provider (ISP), asking whose line it was.</p>
+
+    <p>When the line is a firm's, that order returns the firm's name. Many offices have a fixed IP address, and some larger firms run networks registered in their own name, which anyone can look up in a public register.<sup class="fn-ref" id="ref-ripe"><a href="#fn-ripe">3</a></sup> The law firms Clifford Chance, Freshfields and Withers are in it. So are KPMG, Deloitte and Barclays. There's nothing wrong with that: it's how the internet keeps track of who runs what. But a lookup from one of those networks needs no second order.</p>
+
+    <h2 id="the-client-is-the-secret">The client is the secret</h2>
+
+    <p>A Bitcoin address on its own says nothing about who owns it. The lookup adds something new: that this firm watches it.</p>
+
+    <p>If that Bitcoin address is ever tied to a person, through an exchange withdrawal, a court filing or a leaked customer list, anyone holding the explorer's records can see that the firm checks it. That suggests the person is the firm's client. For a solicitor, the fact that someone is a client is itself confidential.<sup class="fn-ref" id="ref-sra-code"><a href="#fn-sra-code">4</a></sup></p>
+
+    <h2 id="forty-clients-one-list">Forty clients, one list</h2>
+
+    <p>The forty lookups arrive minutes apart, from one IP address, every Monday. The server doesn't need to know they are clients. It sees forty Bitcoin addresses watched together, week after week.</p>
+
+    <p>That links the clients to each other. If one is named, the other thirty-nine are "watched by the same firm as that person". A family office checking several family members in one sitting links their holdings the same way.</p>
+
+    <h2 id="one-client-several-wallets">One client, several wallets</h2>
+
+    <p>A client may have a personal wallet, a joint one, one for the business and one shared with family. Check them together and the server sees them together.</p>
+
+    <p>The blockchain can't say whose share is whose, or which payments were takings, tax or wages. The client supplies those labels. They belong in the firm's own file, not on someone else's server.</p>
+
+    <h2 id="the-wallet-app-does-it-too">The wallet app does it too</h2>
+
+    <p>You don't have to open a block explorer to send a lookup. A wallet app that shows a balance has to get it from somewhere.</p>
+
+    <p>I checked two wallet apps. Both ask their maker's own servers by default, and both let you switch to your own.<sup class="fn-ref" id="ref-wallets"><a href="#fn-wallets">5</a></sup> Whoever runs the server a wallet uses can see what that wallet asks for. If a client's wallet is loaded on an office phone to watch its balance, that now includes your firm.</p>
+
+    <h2 id="how-the-list-leaves-the-explorer">How the list leaves the explorer</h2>
+
+    <p>Every explorer is run by someone, somewhere, and answers to the courts there. An order naming the firm's IP address could return every Bitcoin address checked from it, for as long as the records go back: a list of the firm's clients' holdings, grouped by date.</p>
+
+    <p>It needn't be the police. In England, a victim of fraud can ask a court to make a third party hand over information. In 2021 the High Court made that order against two Bitcoin exchanges. The third party must have been mixed up in the wrongdoing, so the bar for a bystander is high, and I found no such order against a block explorer.<sup class="fn-ref" id="ref-np"><a href="#fn-np">6</a></sup></p>
+
+    <p>A court order isn't the only way out. In 2021, leaked slides from a presentation to Italian police showed that Chainalysis, a blockchain analytics company, owned a public block explorer, WalletExplorer.com. <strong>The site's homepage said its author worked at Chainalysis. It didn't say the company owned the site.</strong></p>
+
+    <p>According to the slides, the site collected visitors' IP addresses, could take one IP address and find other Bitcoin addresses linked to it, and gave police leads. It could even pick up a Bitcoin address that had never been used, if its owner looked it up. Chainalysis declined to comment at the time.<sup class="fn-ref" id="ref-italy"><a href="#fn-italy">7</a></sup></p>
+
+    <p>The slides covered wallets too. Chainalysis ran servers that some lightweight wallets connect to. When one did, the company received the user's IP address and every Bitcoin address in the wallet.</p>
+
+    <p>WalletExplorer.com is still running. Its privacy notice, updated weeks after the leak, now calls it "a Chainalysis website". It says the site logs each visitor's IP address and the page they asked for, which may contain a Bitcoin address, and shares that with the company's other business lines.<sup class="fn-ref" id="ref-italy-now"><a href="#fn-italy-now">8</a></sup></p>
+
+    <h2 id="what-this-means-for-your-clients">What this means for your clients</h2>
+
+    <p><a href="/notes/what-your-block-explorer-knows-about-you/#what-deleting-logs-can-and-can-t-do">The first piece</a> ended on a harder case. In theory, a company could be ordered to start recording your lookups, and ordered not to tell you.</p>
+
+    <p>For a firm, follow that one step further. You couldn't warn your clients, because nobody could warn you. You've promised to keep their affairs confidential. Part of that promise now rests on a company you have no contract with, and it may not be free to tell you if something changes.</p>
+
+    <h2 id="where-a-client-lookup-leaves-a-trace">Where a client lookup leaves a trace</h2>
+
+    <p>The explorer's server isn't the only place a lookup is recorded.</p>
+
+    <div class="table-wrap">
+      <table class="data-table stack-table" aria-label="Where a client lookup leaves a trace">
+        <thead>
+          <tr><th></th><th>What it can record</th><th>Who can ask for it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The explorer's server</td>
+            <td data-label="What it can record">the Bitcoin address, the time, the firm's IP address, the browser</td>
+            <td data-label="Who can ask for it">anyone with a court order where the operator is based</td>
+          </tr>
+          <tr>
+            <td>The firm's ISP</td>
+            <td data-label="What it can record">that the office connected to the explorer, and when</td>
+            <td data-label="Who can ask for it">anyone with a court order in the ISP's country</td>
+          </tr>
+          <tr>
+            <td>The firm's own network</td>
+            <td data-label="What it can record">which sites staff visit; the full web address, with the Bitcoin address, if the firm inspects encrypted traffic</td>
+            <td data-label="Who can ask for it">the firm's IT team or IT provider, and anyone who breaks into their systems</td>
+          </tr>
+          <tr>
+            <td>The browser</td>
+            <td data-label="What it can record">every Bitcoin address looked up, in its history, often synced to an online account</td>
+            <td data-label="Who can ask for it">anyone who uses the same computer or signs in to the same account</td>
+          </tr>
+          <tr>
+            <td>The client file</td>
+            <td data-label="What it can record">what was checked, for which client, and why</td>
+            <td data-label="Who can ask for it">the firm, under its own rules</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="stack-legend">Only the last row is a record the firm chose to keep.</p>
+
+    <h2 id="what-the-rules-say">What the rules say</h2>
+
+    <p>Solicitors must keep the affairs of current and former clients confidential, unless the law requires or permits disclosure or the client consents.<sup class="fn-ref" id="ref-sra-code-2"><a href="#fn-sra-code">4</a></sup></p>
+
+    <p>Accountants have a similar duty. In July 2026 the ICAEW reminded its members that it continues even where the information later becomes public. It also said confidential client information shouldn't be entered into digital tools without due diligence, contractual protections and internal approval.<sup class="fn-ref" id="ref-icaew"><a href="#fn-icaew">9</a></sup></p>
+
+    <p>On block explorers, the ICAEW goes further than anyone else I found. Its 2024 paper on auditing cryptocurrencies, which it says is not an authoritative guide, suggests <strong>comparing a transaction across several explorers to check that they agree.</strong><sup class="fn-ref" id="ref-icaew-audit"><a href="#fn-icaew-audit">10</a></sup> It also means several servers receive the lookup instead of one. The same paper lists data privacy as a benefit of a firm running its own node, warning that outside providers may have access to sensitive client data.</p>
+
+    <p>Neither the Solicitors Regulation Authority's 2023 report on crypto assets<sup class="fn-ref" id="ref-sra-ro"><a href="#fn-sra-ro">11</a></sup> nor the Law Society's February 2026 guide to digital assets<sup class="fn-ref" id="ref-lawsoc-guide"><a href="#fn-lawsoc-guide">12</a></sup> says how to check a client's holdings.</p>
+
+    <p>The Law Society's answer to a solicitor whose client made their money in bitcoin, dated August 2026, says it has no specific guidance. It sets out money laundering checks, and suggests that a firm without the skills could bring in an expert, such as an accountant.<sup class="fn-ref" id="ref-lawsoc"><a href="#fn-lawsoc">13</a></sup> Where the risk is high, the regulations require extra checks, which may include finding independent sources to verify what the firm has been told.<sup class="fn-ref" id="ref-reg33"><a href="#fn-reg33">14</a></sup> For Bitcoin, a block explorer is an obvious place to look.</p>
+
+    <p>So the rules can push a firm towards a lookup. None of these pages mentions what the lookup gives away.</p>
+
+    <p>I'm not saying a lookup breaches any rule. But <span class="shimmer">is looking up a client's Bitcoin address on a public service a disclosure?</span></p>
+
+    <h2 id="what-a-firm-can-do-today">What a firm can do today</h2>
+
+    <ul class="note-list">
+      <li><strong>Run your own explorer.</strong> Umbrel, Start9 and other home-node systems offer the Mempool app, which runs on your own node. To look up Bitcoin addresses it also needs an indexer, such as electrs or Fulcrum. A small machine in the office can do it. Your lookups never leave your hardware. If you audit the client, read the ICAEW's point about independence first.<sup class="fn-ref" id="ref-icaew-audit-2"><a href="#fn-icaew-audit">10</a></sup></li>
+      <li><strong>Ask which server your wallet app uses.</strong> If it is the maker's, point the app at your own node.</li>
+      <li><strong>One client per sitting.</strong> If you use a public explorer, don't check every client in one go. Over Tor, start a new Tor identity between clients. Without it, every lookup carries the office IP address.</li>
+      <li><strong>Keep the record in the client file, not the browser.</strong> Note what you checked and when in the client file, then clear the browser history of client lookups.</li>
+    </ul>
+
+    <h2 id="what-this-can-t-hide">What this can't hide</h2>
+
+    <p>The blockchain is public: anyone can look up any Bitcoin address and see its whole history. What can be kept private is the act of looking: who checked a Bitcoin address, when, and which others they checked alongside it. For a firm, that is the part that reveals its clients.</p>
+
+    <h2 id="take-it-to-your-it-team">Take it to your IT team</h2>
+
+    <p>Five questions:</p>
+
+    <ul class="note-list">
+      <li>Who in the firm looks up client Bitcoin addresses, on which website or app and on which devices?</li>
+      <li>What does our network record about the sites staff visit and for how long?</li>
+      <li>Does any service we use receive client Bitcoin addresses in a form it can read?</li>
+      <li>What does that service keep, for how long and in which countries?</li>
+      <li>If it were ordered to record our lookups and say nothing, could we ever tell?</li>
+    </ul>
+
+    <p>A service that never receives the Bitcoin address in readable form has less to keep, and less to hand over. Anything else rests on a promise.</p>
+
+    <p>I'd like to hear what they find: <a href="mailto:support@refueler.io">support@refueler.io</a>.</p>
+
+    <section class="fn-list">
+      <h2 id="sources">Sources</h2>
+      <ol>
+        <li id="fn-hmrc">ICAEW, <a href="https://www.icaew.com/insights/tax-news/2025/dec-2025/agents-may-be-overlooking-iht-on-cryptoassets">Agents may be overlooking IHT on cryptoassets</a>, 19 December 2025, which links to <a href="https://www.icaew.com/-/media/corporate/files/insights/tax-news/2025/december/hmrc-one-to-many-campaign-iht-cryptoassets.ashx">HMRC's letter</a>, dated November 2025. <a href="#ref-hmrc" aria-label="Back to text">↩</a></li>
+        <li id="fn-ubs">UBS, <a href="https://www.ubs.com/content/dam/assets/wm/static/gfo/global-family-office-report-en-2026.pdf">Global Family Office Report 2026</a>, which says custody is predominantly handled through banks, prime brokers and specialist providers. <a href="#ref-ubs" aria-label="Back to text">↩</a></li>
+        <li id="fn-ripe"><a href="https://www.ripe.net/manage-ips-and-asns/db/">RIPE Database</a>, the public register for Europe, the Middle East and parts of Central Asia, searched 23 December 2026 for Clifford Chance LLP, Freshfields Bruckhaus Deringer LLP, Withers LLP, KPMG LLP, Deloitte LLP and Barclays Bank PLC. For how an IP address becomes a company name, and where that goes wrong, see <a href="https://scoutmetrics.co.uk/blog/how-an-ip-address-becomes-a-company-name">Scout's worked example</a>. <a href="#ref-ripe" aria-label="Back to text">↩</a></li>
+        <li id="fn-sra-code">Solicitors Regulation Authority, <a href="https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/">Code of Conduct for Solicitors, RELs and RFLs</a>, paragraph 6.3; the <a href="https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/">Code of Conduct for Firms</a> has the same duty at 6.3. <a href="#ref-sra-code" aria-label="Back to text, mention 1">↩</a> <a href="#ref-sra-code-2" aria-label="Back to text, mention 2">↩</a></li>
+        <li id="fn-wallets">Cake Wallet's <a href="https://github.com/cake-tech/cake_wallet/blob/main/assets/bitcoin_electrum_server_list.yml">published list of Bitcoin servers</a> marks one of its own as the default, and its <a href="https://docs.cakewallet.com/features/managing-your-wallet/manage-nodes">guide to using your own node</a> explains what a server's operator can see. Trezor says <a href="https://trezor.io/guides/trezor-suite/connect-trezor-suite-to-your-own-node">Trezor Suite</a> uses Trezor's servers by default and that they don't log activity. Both read 23 December 2026. <a href="#ref-wallets" aria-label="Back to text">↩</a></li>
+        <li id="fn-np">A Norwich Pharmacal order. Addleshaw Goddard, <a href="https://www.addleshawgoddard.com/en/insights/insights-briefings/2022/dispute-resolution/norwich-pharmacal-order-granted-against-two-bitcoin-exchanges/">Norwich Pharmacal order granted against two bitcoin exchanges</a>, 24 March 2022, on <em>Mr Dollar Bill Ltd v Persons Unknown</em> [2021] EWHC 2718 (Ch). For the test, see <a href="https://www.macfarlanes.com/insights/102l6vc/english-court-adds-norwich-pharmacal-relief-to-the-weaponry-available-to-victims">Macfarlanes</a>. <a href="#ref-np" aria-label="Back to text">↩</a></li>
+        <li id="fn-italy">CoinDesk, <a href="https://www.coindesk.com/business/2021/09/21/leaked-slides-show-how-chainalysis-flags-crypto-suspects-for-cops">Leaked slides show how Chainalysis flags crypto suspects for cops</a>, September 2021, and The Block, <a href="https://www.theblock.co/linked/118223/chainalysis-used-an-ip-scraping-block-explorer-to-aid-law-enforcement-leaked-docs-say">Chainalysis used an IP-scraping block explorer to aid law enforcement, leaked docs say</a>, 21 September 2021. The slides are undated and in Italian. CoinDesk said it had verified them. <a href="#ref-italy" aria-label="Back to text">↩</a></li>
+        <li id="fn-italy-now">WalletExplorer.com, <a href="https://www.walletexplorer.com/privacy">Privacy Notice</a>, last updated 14 October 2021, read 23 December 2026. <a href="#ref-italy-now" aria-label="Back to text">↩</a></li>
+        <li id="fn-icaew">ICAEW, <a href="https://www.icaew.com/regulation/regulatory-news/regulatory-news-2026-07/protecting-client-confidentiality">Protecting client confidentiality</a>, 28 July 2026. The duty is in subsection 114 of its Code of Ethics. <a href="#ref-icaew" aria-label="Back to text">↩</a></li>
+        <li id="fn-icaew-audit">ICAEW, <a href="https://icaew.com/-/media/corporate/files/technical/technology/know-how/considerations-for-auditing-cryptocurrencies.ashx">Considerations for auditing cryptocurrencies</a>, 19 September 2024. <a href="#ref-icaew-audit" aria-label="Back to text, mention 1">↩</a> <a href="#ref-icaew-audit-2" aria-label="Back to text, mention 2">↩</a></li>
+        <li id="fn-sra-ro">Solicitors Regulation Authority, <a href="https://www.sra.org.uk/sra/research-publications/risk-outlook-crypto-dlt/">Risk Outlook report: cryptocurrencies and other distributed ledger technologies</a>, 2 February 2023. <a href="#ref-sra-ro" aria-label="Back to text">↩</a></li>
+        <li id="fn-lawsoc-guide">The Law Society, <a href="https://www.lawsociety.org.uk/topics/ai-and-lawtech/introduction-to-digital-assets">Introduction to digital assets</a>, 4 February 2026. <a href="#ref-lawsoc-guide" aria-label="Back to text">↩</a></li>
+        <li id="fn-lawsoc">The Law Society, <a href="https://www.lawsociety.org.uk/Contact-or-visit-us/Helplines/Practice-advice-service/Q-and-As/Can-my-client-use-bitcoin-to-purchase-property">Can my client use bitcoin to purchase property?</a>, 7 August 2026. <a href="#ref-lawsoc" aria-label="Back to text">↩</a></li>
+        <li id="fn-reg33">Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017, <a href="https://www.legislation.gov.uk/uksi/2017/692/regulation/33">regulation 33</a>, paragraphs (1) and (5)(a). <a href="#ref-reg33" aria-label="Back to text">↩</a></li>
+      </ol>
+    </section>
+
+  </article>
+
+</div><!-- /article-wrap -->
+
+{% include "footer.njk" %}
+
+<script src="/notes/notes.js"></script>
+<script src="/analytics.js" defer></script>
+</body>
+</html>

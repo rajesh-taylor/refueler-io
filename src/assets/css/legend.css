@@ -141,7 +141,7 @@
   font-weight: 400;
   color: var(--fg);
   line-height: 1.75;
-  max-width: 480px;
+  max-width: 560px;
   margin: 0 0 0;
 }
 
@@ -157,6 +157,28 @@
   color: var(--fg-muted);
   margin: 0;
 }
+
+/* "Read so far": the notes behind the research, oldest first. */
+.legend-reading { margin-top: 2.5rem; max-width: 480px; }
+.legend-reading-title {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+  margin: 0 0 0.75rem;
+}
+.legend-reading-list { list-style: none; margin: 0; padding: 0; }
+.legend-reading-list li {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.625rem;
+}
+/* Gold text is too pale to read on Paper: ink there, gold in Carbon. */
+.legend-reading-list .legend-notes-link { color: var(--fg); }
+[data-theme="carbon"] .legend-reading-list .legend-notes-link { color: var(--accent); }
+[data-theme="carbon"] .legend-reading-list .legend-notes-link:hover { color: var(--accent-hover); }
 
 .legend-notes-link {
   color: var(--accent);

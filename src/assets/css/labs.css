@@ -59,7 +59,7 @@
   gap: 0.35em;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   line-height: 1.25;
   color: #F5F0E8;
   transition: opacity 0.25s ease;
