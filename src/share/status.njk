@@ -29,13 +29,10 @@ activePage: "status"
   <!-- ── Ops layer ─────────────────────────────────────────────────────── -->
   <section id="ops-section">
 
-    <!-- State indicator — populated by JS -->
-    <div class="state-card" id="state-card" data-state="operational">
-      <span class="state-dot"></span>
-      <div>
-        <div class="state-label" id="state-label">Loading…</div>
-        <div class="state-message" id="state-message"></div>
-      </div>
+    <!-- State — populated by JS. The words carry it; status.css adds weight and the amber line. -->
+    <div class="state-card" id="state-card" data-state="checking">
+      <div class="state-label" id="state-label">Loading…</div>
+      <div class="state-message" id="state-message"></div>
     </div>
 
     <!-- Maintenance window (hidden if none) -->
@@ -182,12 +179,21 @@ activePage: "status"
     return `${Math.floor(diff / 86400)}d ago`;
   }
 
-  // ── State card ────────────────────────────────────────────────────────
-  function renderState(status) {
+  // ── State ─────────────────────────────────────────────────────────────
+  // The Worker says 'maintenance' from the moment a notice is saved. A start time still ahead means
+  // the work is only planned; no start time, or one that has passed, means it is under way.
+  function shownState(status) {
     const state = status.state ?? 'operational';
+    const start = status.maintenance?.scheduled_at;
+    return state === 'maintenance' && isTime(start) && start * 1000 > Date.now() ? 'planned' : state;
+  }
+
+  function renderState(status) {
+    const state = shownState(status);
     stateCard.dataset.state = state;
 
     const labels = {
+      planned:     'Refueler Share is running normally. Maintenance is planned.',
       operational: 'Refueler Share is running normally',
       degraded:    'Something is wrong — we\'re looking into it',
       maintenance: 'Maintenance in progress — back shortly',
@@ -220,7 +226,7 @@ activePage: "status"
   // ── Incidents ─────────────────────────────────────────────────────────
   // KV-Fix-1a: status data comes from KV — untrusted text. Severity is a
   // lookup, never interpolated; times must be integers; updates an array.
-  const SEVERITIES = { minor: 'minor', major: 'major', critical: 'critical' };
+  const SEVERITIES = { minor: 'Minor', major: 'Major', critical: 'Critical' };
   const isTime = v => Number.isInteger(v) && v > 0;
 
   function renderIncidents(incidents) {
@@ -234,7 +240,7 @@ activePage: "status"
     const sorted = valid.sort((a, b) => (isTime(b.started_at) ? b.started_at : 0) - (isTime(a.started_at) ? a.started_at : 0));
 
     incidentList.innerHTML = sorted.map(inc => {
-      const severity = Object.hasOwn(SEVERITIES, inc.severity) ? SEVERITIES[inc.severity] : 'minor';
+      const severity = Object.hasOwn(SEVERITIES, inc.severity) ? inc.severity : 'minor';
       const resolvedBadge = isTime(inc.resolved_at)
         ? `<span class="incident-resolved-badge">Resolved</span>`
         : '';
@@ -252,9 +258,9 @@ activePage: "status"
         : '';
 
       return `
-        <div class="incident-card">
+        <div class="incident-card ${isTime(inc.resolved_at) ? 'incident-done' : 'incident-open'}">
           <div class="incident-card-head">
-            <span class="incident-severity severity-${severity}">${severity}</span>
+            <span class="incident-severity severity-${severity}">${SEVERITIES[severity]}</span>
             <span class="incident-title">${escHtml(inc.title ?? 'Incident')}</span>
             ${resolvedBadge}
           </div>

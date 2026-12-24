@@ -12,12 +12,12 @@
 /* ── Brand tokens — Paper default ──────────────────────────────────────────── */
 :root {
   --carbon:          #1A1A1A;
-  --paper:           #F5F0E8;
+  --paper:           #E8E2D8;
   --gold:            #C8A96E;
   --gold-dim:        #9E8050;
 
   /* Paper mode (default) */
-  --bg:              #E8E2D8;   /* = global.css Paper (was --paper #F5F0E8, read as white; Privacy-Stripe-1) */
+  --bg:              #E8E2D8;   /* = global.css Paper */
   --fg:              var(--carbon);
   --fg-muted:        #5A5550;
   --border:          rgba(26,26,26,0.12);
@@ -45,17 +45,14 @@
   --border-mid:      rgba(26,26,26,0.22);
   --surface:         rgba(26,26,26,0.04);
 
-  /* Status colours */
-  --c-amber:         #C8943A;
-  --c-amber-bg:      rgba(200,148,58,0.08);
-  --c-red:           #E05252;
-  --c-red-bg:        rgba(224,82,82,0.08);
+  /* No status colours (Suite-Build-3, 24 Dec 2026): state is words and ink weight. The one amber,
+     where something needs the reader, is global.css's --warn. */
 }
 
 /* ── Carbon override ────────────────────────────────────────────────────────── */
 [data-theme="carbon"] {
   --bg:              #1A1917;   /* = global.css Carbon */
-  --fg:              var(--paper);
+  --fg:              #F5F0E8;   /* = global.css Carbon */
   --fg-muted:        #B0AAA2;
   --border:          rgba(245,240,232,0.10);
   --card-bg:         rgba(245,240,232,0.04);
@@ -67,7 +64,7 @@
   --tag-bg:          rgba(245,240,232,0.08);
   --link-box-bg:     rgba(245,240,232,0.05);
 
-  --inset-rule:      var(--gold);
+  --inset-rule:      var(--border);   /* was gold: as in Paper and the rest of refueler.io */
   --text-primary:    var(--fg);
   --text-secondary:  var(--fg-muted);
   --border-mid:      rgba(245,240,232,0.22);
@@ -163,9 +160,6 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 .subtle     { color: var(--fg-subtle); }
 .mono       { font-family: var(--mono); }
 .small      { font-size: 12px; }
-.cap-warn   { color: #D97706; font-size: 13px; line-height: 1.5; }
-.success-txt{ color: #27AE60; }
-.danger-txt { color: #C0392B; }
 .hidden     { display: none !important; }
 .flex-row   { display: flex; align-items: center; gap: 10px; }
 .mt4        { margin-top: 4px; }
@@ -173,89 +167,19 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 .mt12       { margin-top: 12px; }
 .mt16       { margin-top: 16px; }
 
-/* ── Site footer ────────────────────────────────────────────────────────────── */
-.site-footer {
-  border-top: 1px solid var(--inset-rule);
-  padding: 20px clamp(1.25rem, 4vw, 3rem);
-  margin-top: auto;
-}
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.footer-note {
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  color: var(--fg-subtle);
-  font-family: var(--display);
-}
-.footer-links { display: flex; gap: 1.5rem; }
-.footer-links a {
-  font-family: var(--display);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--fg); }
+/* The footer and the status banner are global.css's too: no copies here. */
 
-/* ── Status banner ──────────────────────────────────────────────────────────── */
-.status-banner {
-  position: sticky;
-  top: 56px;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  font-size: 13px;
-  line-height: 1.4;
-  border-bottom: 1px solid transparent;
-  animation: banner-in 0.25s ease;
-}
-@keyframes banner-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.status-banner[data-state="maintenance"] {
-  background: color-mix(in srgb, #C8A951 12%, var(--bg));
-  border-color: color-mix(in srgb, #C8A951 30%, transparent);
+/* ── Links in the text, as on /privacy/ and /support/ ───────────────────────── */
+.shell a,
+.payment-note a {
   color: var(--fg);
-}
-.status-banner[data-state="degraded"] {
-  background: color-mix(in srgb, #C0392B 10%, var(--bg));
-  border-color: color-mix(in srgb, #C0392B 25%, transparent);
-  color: var(--fg);
-}
-.status-banner-icon { flex-shrink: 0; font-size: 15px; }
-.status-banner-text { flex: 1; }
-.status-banner-link {
-  color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--border);
   text-underline-offset: 2px;
-  white-space: nowrap;
+  transition: text-decoration-color 0.2s;
 }
-.status-banner-link:hover { opacity: 0.75; }
-.status-banner-dismiss {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--fg-subtle);
-  font-size: 14px;
-  line-height: 1;
-  padding: 0;
-  flex-shrink: 0;
-}
-.status-banner-dismiss:hover { color: var(--fg); }
-.status-banner.hidden { display: none; }
+.shell a:hover,
+.payment-note a:hover { text-decoration-color: var(--fg-muted); }
 
 /* ── Responsive ─────────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {

@@ -1,0 +1,333 @@
+/* ─── article-tables.css ──────────────────────────────────────────────────────
+   Suite-Build-3 (24 Dec 2026). The tables, charts and pop-ups in the Editorial
+   articles: one style, in place of a copy in each article.
+   Script: /assets/js/article-tables.js (opens and closes the pop-ups).
+   Colours and fonts: global.css.
+
+   .fig    a table or chart in the article, gold down its left edge
+   .pop    the full version in a pop-up (a <dialog>), gold along its top edge
+   .fold   phones: the full version as fold-out rows, in place of the pop-up
+   .fl-    flow diagrams
+
+   Sizes: labels 12 px, figures and notes 13 px, a pop-up's sentences 15 px. Nothing smaller.
+   Two colours: gold (--accent) and amber (--warn). Amber only where something failed or is open;
+   the rest is said in words and ink weight.
+   Buttons: one rule, .fig-btn.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── In the article ───────────────────────────────────────────────────────── */
+.fig, .pop {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.fig {
+  --fig-x: 1.5rem;
+  margin: 3rem 0;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--blockquote-rule);
+  background: var(--bg);
+  transition: background 0.3s, border-color 0.3s;
+}
+/* "body": ahead of each article's own rules for a paragraph and a footnote mark. */
+body .fig p, body .pop p { margin: 0; }
+body .fig .fig-eyebrow, body .pop .fig-eyebrow { margin-bottom: 0.35rem; }
+body .fig sup, body .pop sup { font-size: 1em; line-height: 0; vertical-align: 0.15em; margin: 0; color: inherit; }
+
+.fig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem var(--fig-x) 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.fig-eyebrow, .fig-label, .fig-dim, .fig-table th, .pop-table th, .fold-label, .fold-divider, .fold-item summary {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.fig-eyebrow { display: block; }
+.fig-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--fg);
+}
+
+/* One rule for buttons, in the article and in the pop-ups, both themes. */
+.fig-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--input-border);
+  border-radius: 2px;
+  background: transparent;
+  font: 600 0.75rem/1.4 var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.fig-btn:hover { border-color: var(--accent); color: var(--fg); }
+/* The ring is for the keyboard. Safari also draws it when the script moves the focus after a click. */
+.fig-btn:focus-visible { outline: none; }
+.by-keys .fig-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+.fig-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem var(--fig-x);
+  border-top: 1px solid var(--border);
+}
+.fig-note, .fig-source, .fig-sub { color: var(--fg-subtle); }
+.fig-note strong { font-weight: 500; color: var(--fg-muted); }
+.fig-source { padding: 0.875rem var(--fig-x) 1rem; border-top: 1px solid var(--border); line-height: 1.55; }
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+.fig-table, .pop-table { width: 100%; border-collapse: collapse; }
+.fig-table th, .pop-table th { font-weight: 500; line-height: 1.4; text-align: left; vertical-align: bottom; }
+.fig-table th { padding: 0.75rem var(--fig-x); border-bottom: 1px solid var(--border); }
+.fig-table td, .pop-table td { border-bottom: 1px solid var(--border); vertical-align: top; }
+.fig-table td { padding: 0.875rem var(--fig-x); }
+.fig-table tbody tr:last-child td, .pop-table tbody tr:last-child td { border-bottom: 0; }
+
+td.fig-dim { font-weight: 600; border-right: 1px solid var(--border); }
+.fig-dim .fig-sub { margin-top: 0.25rem; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.fig-sub { display: block; }
+td.fig-key { font-weight: 600; color: var(--fg); }
+td.fig-key .fig-sub { margin-top: 0.25rem; font-weight: 400; }
+/* Our own column: ink, and a slight tint. */
+.fig-table .fig-ours, .pop-table .fig-ours { border-left: 1px solid var(--border); background-image: linear-gradient(var(--metric-block-bg), var(--metric-block-bg)); }
+td.fig-ours { font-weight: 500; color: var(--fg); }
+
+.fig-name { display: block; margin-bottom: 0.15rem; font-weight: 600; color: var(--fg); }
+.fig-amount { display: block; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; color: var(--fg); }
+.fig-amount .fig-sub { font-size: 0.8125rem; font-weight: 400; }
+/* A column of figures: heading and figures both to the right. */
+.fig-table .fig-right, .pop-table .fig-right { text-align: right; }
+
+.fig-tag {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.fig-tag--open { margin-top: 0; font-weight: 600; border-color: var(--warn); color: var(--fg); }
+
+/* ── Big figures, and lines of name and answer ────────────────────────────── */
+.fig-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.fig-stat { padding: 1.25rem var(--fig-x); border-right: 1px solid var(--border); }
+.fig-stat:last-child { border-right: 0; }
+.fig-stat-num { display: block; margin-bottom: 0.5rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--fg); }
+.fig-stat-label { display: block; font-weight: 500; line-height: 1.45; }
+.fig-stat-note { display: block; margin-top: 0.25rem; line-height: 1.45; color: var(--fg-subtle); }
+
+.fig-lines { border-top: 1px solid var(--border); }
+.fig-line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.7rem var(--fig-x); border-bottom: 1px solid var(--border); }
+.fig-line:last-child { border-bottom: 0; }
+.fig-line-val { font-weight: 600; text-align: right; color: var(--fg); }
+.fig-quiet { font-weight: 400; color: var(--fg-subtle); }
+
+.fig-lead { display: flex; align-items: baseline; gap: 0.875rem; padding: 0.875rem var(--fig-x); border-bottom: 1px solid var(--border); }
+.fig-lead-num { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); }
+
+.fig-cols { display: grid; grid-template-columns: repeat(3, 1fr); }
+.fig-col { padding: 1.25rem 1.125rem; border-right: 1px solid var(--border); }
+.fig-col:first-child { padding-left: var(--fig-x); }
+.fig-col:last-child { border-right: 0; background: var(--metric-block-bg); }
+.fig-col-head { margin-bottom: 0.875rem; padding-bottom: 0.625rem; border-bottom: 1px solid var(--border); font-weight: 600; }
+.fig-col-row + .fig-col-row { margin-top: 0.875rem; }
+.fig-col-row .fig-label { margin-bottom: 0.15rem; }
+.fig-col:last-child .fig-val { font-weight: 500; color: var(--fg); }
+.fig-col .fig-val--strong, .fig-col:last-child .fig-val--strong { font-weight: 600; color: var(--fg); }
+
+/* ── Bars ─────────────────────────────────────────────────────────────────── */
+.fig-bars { padding: 1.375rem var(--fig-x) 1.25rem; }
+.bar { margin-bottom: 1.375rem; }
+.bar-name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.45rem; font-weight: 500; }
+.bar-val { flex-shrink: 0; }
+.bar-track { height: 8px; border-radius: 2px; overflow: hidden; background: var(--border); }
+.bar-fill { height: 100%; border-radius: 2px; background: var(--fg-subtle); }
+/* The one that matters: a gold bar, and its words in full ink (gold words are 1.7 : 1 on Paper). */
+.bar--signal .bar-name { font-weight: 600; color: var(--fg); }
+.bar--signal .bar-fill { background: var(--accent); }
+.bar-key { display: flex; flex-wrap: wrap; gap: 0.375rem 1.5rem; color: var(--fg-muted); }
+.bar-key-item { display: flex; align-items: center; gap: 0.5rem; }
+.bar-key-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fg-subtle); }
+.bar-key-dot--signal { background: var(--accent); }
+/* Bars that are only in the pop-up on a wide screen, and in the article on a phone. */
+.bar--more { display: none; }
+
+/* ── Flow diagrams and checklists ("Looks Done Isn't Done") ───────────────── */
+.fig-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.fig > .fig-pair { grid-template-columns: 1.25fr 1fr; }   /* the longest line of a diagram fits */
+.fig-cell { min-width: 0; padding: 1.25rem var(--fig-x); }
+.fig-cell + .fig-cell { border-left: 1px solid var(--border); }
+.fig-cell > .fig-label { margin-bottom: 1rem; font-weight: 600; color: var(--fg-muted); }
+.fig-flow { font: 400 0.75rem/1.9 var(--font-mono); white-space: pre; overflow-x: auto; color: var(--fg-muted); }
+.fl-node, .fl-pass, .fl-ask { font-weight: 500; color: var(--fg); }
+.fl-line { color: var(--fg-subtle); }
+.fl-fail { font-weight: 700; color: var(--fg); }
+.fl-x { font-weight: 700; color: var(--warn); }
+
+.fig-checks { list-style: none; margin: 0; padding: 0; }
+.fig-checks + .fig-checks { margin-top: 1.25rem; }
+.fig-checks li { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.3rem; line-height: 1.6; }
+.fig-checks li > span { flex-shrink: 0; color: var(--fg-subtle); }
+.fig-checks li > .fl-pass { font-weight: 700; color: var(--fg); }
+
+.fig-done { padding: 1.125rem var(--fig-x); border-bottom: 1px solid var(--border); }
+.fig-done:last-child { border-bottom: 0; }
+.fig-done-name { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.625rem; font-weight: 600; color: var(--fg); }
+.fig-done-state { margin-bottom: 0.75rem; font: 400 0.75rem/1.6 var(--font-mono); color: var(--fg-subtle); }
+
+/* ── Pop-ups ──────────────────────────────────────────────────────────────── */
+.pop {
+  --fig-x: 2rem;
+  width: min(1000px, calc(100% - 2 * clamp(1.25rem, 4vw, 3rem)));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.pop--narrow { width: min(760px, calc(100% - 2 * clamp(1.25rem, 4vw, 3rem))); }
+.pop::backdrop { background: rgba(0, 0, 0, 0.55); }
+[data-theme="carbon"] .pop::backdrop { background: rgba(0, 0, 0, 0.72); }
+.pop-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 820px);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--blockquote-rule);
+  background: var(--bg);
+  overflow: hidden;
+}
+.pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-shrink: 0; padding: 1.25rem var(--fig-x) 1.125rem; border-bottom: 1px solid var(--border); }
+.pop-title { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; color: var(--fg); }
+.pop-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pop-body:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.pop-source { flex-shrink: 0; }
+
+.pop-table { table-layout: fixed; }
+.pop-table th { position: sticky; top: 0; z-index: 1; padding: 0.875rem var(--fig-x); background-color: var(--bg); box-shadow: inset 0 -1px 0 var(--border); }
+.pop-table td { padding: 1.125rem var(--fig-x); font-size: 0.9375rem; line-height: 1.55; }
+.pop-table td.fig-dim { padding-right: 1rem; font-size: 0.75rem; line-height: 1.5; }
+.pop-table td.fig-key, .pop-table .fig-name, .pop-table .fig-sub { font-size: 0.8125rem; }
+.pop-table .fig-amount { font-size: 1rem; }
+.pop-table td.fig-divider { padding-top: 0.5rem; padding-bottom: 0.5rem; font-size: 0.75rem; }
+.fig-divider { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-subtle); }
+.pop-table--figures .fig-right { padding-left: 0.5rem; }
+.pop-table--figures .fig-right:not(:last-child) { padding-right: 1.5rem; }
+.pop-table--figures td:not(:first-child) { font-weight: 600; color: var(--fg); }
+.pop-table--figures td.fig-span { text-align: center; font-weight: 400; color: var(--fg-muted); }
+.pop-table--figures .fig-lit td { background: var(--metric-block-bg); }
+
+.pop .fig-stat { padding-top: 1.5rem; }
+.pop .fig-stat-num { font-size: 2rem; }
+.pop .fig-line { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.pop .fig-bars { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.pop .bar { margin-bottom: 1.75rem; }
+.pop .bar--more { display: block; }
+.pop .bar-track { height: 12px; }
+.pop .fig-cell > .fig-text, .fold .fig-text { margin-bottom: 1rem; line-height: 1.6; }
+.pop .fig-flow, .fold .fig-flow { padding: 1rem 1.125rem; background: var(--metric-block-bg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop[open] .pop-panel { animation: pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pop[open]::backdrop { animation: pop-shade 0.25s ease; }
+  .pop.is-closing .pop-panel { animation: pop-out 0.15s ease forwards; }
+  .pop.is-closing::backdrop { animation: pop-out 0.15s ease forwards; }
+}
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes pop-shade { from { opacity: 0; } }
+@keyframes pop-out { to { opacity: 0; } }
+
+/* A short window: the whole pop-up scrolls, so the source note doesn't take the room. */
+@media (max-height: 620px) {
+  .pop-panel { overflow-y: auto; }
+  .pop-body { overflow: visible; flex: none; }
+  .pop-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+  .pop-table th { position: static; }
+}
+
+/* ── Phones: fold-out rows ────────────────────────────────────────────────── */
+.fold, .fold-source { display: none; }
+
+/* "screen": a printed page is narrow too, and a closed row prints as nothing. */
+@media screen and (max-width: 860px) {
+  .fig { --fig-x: 1.25rem; margin: 2.5rem 0; }
+  .fig-table, .fig-foot--more, .fig-lines--more, .fig .fig-btn { display: none; }
+  .fig .bar--more { display: block; }
+  .fold, .fold-source { display: block; }
+
+  .fold { border-top: 1px solid var(--border); }
+  .fig-head + .fold { border-top: 0; }
+  .fold-item, .fold-divider { border-bottom: 1px solid var(--border); }
+  .fold-item:last-child { border-bottom: 0; }
+  .fold-divider { padding: 0.625rem var(--fig-x); font-weight: 600; }
+  .fold-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem var(--fig-x);
+    font-weight: 600;
+    color: var(--fg-muted);
+    list-style: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .fold-item summary::-webkit-details-marker { display: none; }
+  .fold-item summary::after { content: '›'; flex-shrink: 0; font-size: 1rem; line-height: 1; color: var(--fg-subtle); transition: transform 0.2s; }
+  .fold-item summary:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+  .fold-item[open] summary { border-bottom: 1px solid var(--border); color: var(--fg); }
+  .fold-item[open] summary::after { transform: rotate(90deg); }
+
+  .fold-cell { min-width: 0; padding: 0.875rem var(--fig-x) 1rem; }
+  .fold-label { margin-bottom: 0.4rem; font-weight: 600; }
+  .fold-key { font-weight: 600; color: var(--fg); }
+  .fold-text + .fold-key { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+  .fold-pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .fold-pair .fold-cell:last-child { border-left: 1px solid var(--border); background: var(--metric-block-bg); }
+  .fold-pair .fold-cell:last-child .fold-text { font-weight: 500; color: var(--fg); }
+  .fold .fig-line { padding-left: 0; padding-right: 0; }
+  .fold .fig-line:first-child { padding-top: 0; }
+  .fold .fig-line:last-child { padding-bottom: 0; }
+}
+@media screen and (max-width: 580px) {
+  .fig-stats, .fig-cols, .fig-pair, .fig > .fig-pair { grid-template-columns: 1fr; }
+  .fig-flow { white-space: pre-wrap; }
+  .fig-stat, .fig-col { border-right: 0; border-bottom: 1px solid var(--border); }
+  .fig-col { padding-left: var(--fig-x); padding-right: var(--fig-x); }
+  .fig-stat:last-child, .fig-col:last-child { border-bottom: 0; }
+  .fig-cell + .fig-cell { border-left: 0; border-top: 1px solid var(--border); }
+  .fig-foot { flex-wrap: wrap; }
+}
+@media screen and (max-width: 480px) {
+  .fold-pair { grid-template-columns: 1fr; }
+  .fold-pair .fold-cell:last-child { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+@media print {
+  .fig-btn, .pop { display: none; }
+  .fig { break-inside: avoid; }
+}

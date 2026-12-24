@@ -47,6 +47,7 @@
   /* Accent */
   --accent:             #C8A96E;
   --accent-hover:       #E0C48A;
+  --blockquote-rule:    var(--accent);   /* the gold edge of quotes, tables and pop-ups in the articles, both themes */
 
   /* Status */
   --warn:               #B87333;
@@ -452,36 +453,30 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 .mt12       { margin-top: 12px; }
 .mt16       { margin-top: 16px; }
 
-/* ─── Status banner ───────────────────────────────────────────────────────── */
+/* ─── Status banner (Plans) ───────────────────────────────────────────────── */
+/* Said as on the Status page (Suite-Build-3): words in ink, no icon and no tint; heavier, with a thin
+   amber line, only when something needs the reader (trouble, or work under way). */
 .status-banner {
   position: sticky;
   top: 56px;
   z-index: 90;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
+  gap: 16px;
+  padding: 10px clamp(20px, 4vw, 48px);
   font-size: 13px;
-  line-height: 1.4;
-  border-bottom: var(--border-weight) solid transparent;
-  animation: banner-in 0.25s ease;
-}
-@keyframes banner-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.status-banner[data-state="maintenance"] {
-  background: color-mix(in srgb, var(--warn) 12%, var(--bg));
-  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+  line-height: 1.45;
   color: var(--fg);
+  background: var(--bg);
+  border-bottom: var(--border-weight) solid var(--border);
 }
-.status-banner[data-state="degraded"] {
-  background: color-mix(in srgb, var(--danger) 10%, var(--bg));
-  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
-  color: var(--fg);
-}
-.status-banner-icon { flex-shrink: 0; font-size: 15px; }
 .status-banner-text { flex: 1; }
+.status-banner[data-state="maintenance"] .status-banner-text,
+.status-banner[data-state="degraded"] .status-banner-text {
+  font-weight: 500;
+  border-left: 2px solid var(--warn);
+  padding-left: 12px;
+}
 .status-banner-link {
   color: inherit;
   text-decoration: underline;

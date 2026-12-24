@@ -13,9 +13,14 @@ stripeThemeRemount: true
 <link rel="stylesheet" href="{{ '/share/assets/plans.css' | cssv }}">
 {% endset %}
 {% include "head.njk" %}
-<!-- ── Status banner (hidden until JS populates from /share/status/) ──────── -->
+</head>
+<body>
+
+{% set activePage = "plans" %}
+{% include "nav.njk" %}
+
+<!-- ── Status banner (hidden until JS populates from the Worker's /status) ── -->
 <div class="status-banner hidden" id="status-banner" role="alert" aria-live="polite">
-  <span class="status-banner-icon" id="status-banner-icon"></span>
   <span class="status-banner-text" id="status-banner-text"></span>
   <a class="status-banner-link" href="/share/status/" id="status-banner-link">View status →</a>
   <button class="status-banner-dismiss" id="status-banner-dismiss" aria-label="Dismiss">✕</button>
@@ -26,7 +31,6 @@ stripeThemeRemount: true
   const WORKER_URL   = '{{ plansEnv.workerUrl }}';
   const DISMISS_KEY  = 'rs-banner-dismissed';
   const banner       = document.getElementById('status-banner');
-  const bannerIcon   = document.getElementById('status-banner-icon');
   const bannerText   = document.getElementById('status-banner-text');
   const bannerDismiss = document.getElementById('status-banner-dismiss');
 
@@ -50,25 +54,23 @@ stripeThemeRemount: true
     const state = status.state ?? 'operational';
     if (state === 'operational') return;
 
-    banner.dataset.state = state;
+    // Same rule as the Status page: a start time still ahead means the work is only planned.
+    const mw      = status.maintenance;
+    const start   = state === 'maintenance' && mw ? mw.scheduled_at : null;
+    const planned = Number.isInteger(start) && start * 1000 > Date.now();
+    banner.dataset.state = planned ? 'planned' : state;
 
-    if (state === 'maintenance') {
-      bannerIcon.textContent = '🔧';
-      const mw = status.maintenance;
-      if (mw && mw.scheduled_at) {
-        const dt = new Date(mw.scheduled_at * 1000);
-        const formatted = dt.toLocaleString('en-GB', {
-          weekday: 'short', day: 'numeric', month: 'short',
-          hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
-        });
-        const dur = mw.duration_minutes ? ` (${mw.duration_minutes} min)` : '';
-        const desc = mw.description ? ` — ${mw.description}` : '';
-        bannerText.textContent = `Scheduled maintenance: ${formatted}${dur}${desc}`;
-      } else {
-        bannerText.textContent = status.message ?? 'Maintenance in progress.';
-      }
-    } else if (state === 'degraded') {
-      bannerIcon.textContent = '⚠️';
+    if (planned) {
+      const formatted = new Date(start * 1000).toLocaleString('en-GB', {
+        weekday: 'short', day: 'numeric', month: 'short',
+        hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+      });
+      const dur  = mw.duration_minutes ? ` (${mw.duration_minutes} min)` : '';
+      const desc = mw.description ? ` — ${mw.description}` : '';
+      bannerText.textContent = `Scheduled maintenance: ${formatted}${dur}${desc}`;
+    } else if (state === 'maintenance') {
+      bannerText.textContent = status.message ?? (mw?.description ? `Maintenance in progress — ${mw.description}` : 'Maintenance in progress.');
+    } else {
       bannerText.textContent = status.message ?? 'Some services are degraded — we are investigating.';
     }
 
@@ -79,11 +81,6 @@ stripeThemeRemount: true
 })();
 </script>
 
-</head>
-<body>
-
-{% set activePage = "plans" %}
-{% include "nav.njk" %}
 {% include "section-nav.njk" %}
 
 <!-- ── Main page ─────────────────────────────────────────────────── -->
@@ -479,7 +476,7 @@ const isDark = document.documentElement.dataset.theme === 'carbon';
       colorPrimary:     '#C8A96E',
       colorBackground:  isDark ? '#252525' : '#FFFFFF',
       colorText:        isDark ? '#F5F0E8' : '#1A1A1A',
-      colorDanger:      isDark ? '#E05555' : '#C0392B',
+      colorDanger:      isDark ? '#F5F0E8' : '#1A1A1A',   // full ink, no red (Suite-Build-3)
       fontFamily:       'DM Sans, sans-serif',
       borderRadius:     '6px',
     },
