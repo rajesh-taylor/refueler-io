@@ -331,3 +331,10 @@ td.fig-ours { font-weight: 500; color: var(--fg); }
   .fig-btn, .pop { display: none; }
   .fig { break-inside: avoid; }
 }
+
+/* ── Links in an article's text and tables: as on Plans and Status ─────────── */
+.article-body p a, .fig a, .pop a { color: inherit; text-decoration: underline; text-decoration-color: var(--fg-subtle); text-underline-offset: 2px; transition: text-decoration-color 0.2s; }
+.article-body p a:hover, .fig a:hover, .pop a:hover { text-decoration-color: currentColor; }
+
+/* ── "Corrected" line under an article's sources ──────────────────────────── */
+.article-corrected { margin-top: 1.25rem; font-family: var(--font-heading); font-size: 13px; line-height: 1.55; color: var(--fg-subtle); }

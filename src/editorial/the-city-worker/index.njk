@@ -242,7 +242,7 @@ permalink: /editorial/the-city-worker/index.html
 
     <h2>A peculiar kind of spending</h2>
 
-    <p>The Square Mile and its commuter fringe — Canary Wharf, Aldgate, the streets threading between Fenchurch Street and Liverpool Street — represent some of the highest-density discretionary spend in Europe. At £4.50 per transaction across a five-day week, this is not a niche category. A customer visiting once weekly is worth £234 annually. At twice weekly, £468. At three visits, £702 — three times the lifetime value from the same customer, the same ticket, simply more often. The entire architecture of modern loyalty programmes exists to chase that frequency multiplier. In this postcode, they have failed consistently enough that failure has become the baseline assumption.</p>
+    <p>The Square Mile and its commuter fringe — Canary Wharf, Aldgate, the streets threading between Fenchurch Street and Liverpool Street — represent some of the highest-density discretionary spend in Europe. At £4.50 per transaction across a five-day week, this is not a niche category. Over 48 working weeks, a customer visiting once weekly is worth £216 annually. At twice weekly, £432. At three visits, £648 — three times the lifetime value from the same customer, the same ticket, simply more often. The entire architecture of modern loyalty programmes exists to chase that frequency multiplier. In this postcode, they have failed consistently enough that failure has become the baseline assumption.</p>
 
     {% set ltvWeeks = ['1× weekly', '2× weekly', '3× weekly', '5× weekly'] %}
 {% set ltvRows = [
@@ -250,7 +250,7 @@ permalink: /editorial/the-city-worker/index.html
       { name: 'Annual spend @ £4.50 AOV', figures: ['£216', '£432', '£648', '£1,080'] },
       { name: 'LTV delta vs 1× baseline', figures: ['—', '2×', '3×', '5×'], lit: true },
       { name: 'Sats earned @ 2% reward rate', figures: ['~£4.32', '~£8.64', '~£12.96', '~£21.60'] },
-      { name: 'Repeat purchase rate uplift (sats users†)', all: '+53% across all frequency bands vs non-reward baseline' },
+      { name: 'Repeat purchase rate (sats reward members†)', all: '66%, against 27% for other customers of the same merchants' },
       { name: 'Loyalty app adoption — franchise baseline', all: '5–15% of eligible customers; City worker cohort below category average' }
     ] %}
     <div class="fig" id="ltv-widget">
@@ -267,7 +267,7 @@ permalink: /editorial/the-city-worker/index.html
           <span class="fig-stat-label">LTV delta<br>1× vs 3× weekly visits</span>
         </div>
         <div class="fig-stat">
-          <span class="fig-stat-num">53%</span>
+          <span class="fig-stat-num">66%</span>
           <span class="fig-stat-label">repeat purchase rate<br>sats reward customers<sup>†</sup></span>
         </div>
         <div class="fig-stat">
@@ -283,7 +283,7 @@ permalink: /editorial/the-city-worker/index.html
           {% if r.all %}<div class="fold-cell fold-text">{{ r.all }}</div>{% else %}<div class="fold-cell">{% for v in r.figures %}<div class="fig-line"><span>{{ ltvWeeks[loop.index0] }}</span><span class="fig-line-val">{{ v }}</span></div>{% endfor %}</div>{% endif %}
         </details>{% endfor %}
       </div>
-      <p class="fig-source">† LTV delta modelled at £4.50 AOV across 48 working weeks. Repeat purchase rate and app adoption range from loyalty industry benchmark data 2024–25. Sats reward figure from Bitcoin merchant reward programme data.</p>
+      <p class="fig-source">† LTV delta modelled at £4.50 AOV across 48 working weeks. App adoption range from loyalty industry benchmark data 2024–25. Repeat purchase rate: Oshi, which runs Bitcoin reward programmes, from seven of its own merchants; it shows a link, not a cause.</p>
     </div>
 
     <!-- Modal: LTV / frequency expanded view -->
@@ -310,7 +310,7 @@ permalink: /editorial/the-city-worker/index.html
             </tbody>
           </table>
         </div>
-        <p class="fig-source pop-source">† LTV delta modelled at £4.50 AOV across 48 working weeks. Repeat purchase rate and app adoption range from loyalty industry benchmark data 2024–25. Sats reward figure from Bitcoin merchant reward programme data. Model is illustrative; individual outcomes vary by outlet mix and commute pattern.</p>
+        <p class="fig-source pop-source">† LTV delta modelled at £4.50 AOV across 48 working weeks. App adoption range from loyalty industry benchmark data 2024–25. Repeat purchase rate: Oshi, which runs Bitcoin reward programmes, from seven of its own merchants; it shows a link, not a cause. Model is illustrative; individual outcomes vary by outlet mix and commute pattern.</p>
       </div>
     </dialog>
 
@@ -338,7 +338,7 @@ permalink: /editorial/the-city-worker/index.html
       <p>A single independent café offering Lightning rewards is a curiosity. A coordinated corridor of them, running on a shared pre-order rail with sats credited on every transaction, is infrastructure. The distinction is everything.</p>
     </blockquote>
 
-    <p>The commercial infrastructure is ready. Square is rolling out Lightning Network payments across four million merchants. Minibits, Phoenix, and Zeus have each crossed the usability threshold in the past twelve months. Bitcoin sats rewards in the UK are no longer a technical experiment — they are a merchant acquisition strategy, available now, to anyone who chooses to deploy them. The Corridor is not waiting for the technology. It is waiting for the coordination. That is a much shorter wait.</p>
+    <p>The commercial infrastructure is ready. Square has switched on Lightning Network payments for eligible sellers across most of the United States. Minibits, Phoenix, and Zeus have each crossed the usability threshold in the past twelve months. Bitcoin sats rewards in the UK are no longer a technical experiment — they are a merchant acquisition strategy, available now, to anyone who chooses to deploy them. The Corridor is not waiting for the technology. It is waiting for the coordination. That is a much shorter wait.</p>
 
     <!-- CHART 1: Food waste / fulfilment gap — horizontal bar -->
     {% set wasteBars %}
@@ -414,12 +414,14 @@ permalink: /editorial/the-city-worker/index.html
       <li>Food waste at transport hub outlets: WRAP UK Food Waste 2024; British Sandwich &amp; Food to Go Association annual trade data. Hot drink preparation-to-sale ratio at transport hubs estimated from industry benchmarks; field data pending.</li>
       <li>Morning coffee spend by London demographic: Allegra World Coffee Portal 2024–25; British Coffee Association annual report. City of London office district indexed against national average spend.</li>
       <li>LTV model: £4.50 AOV × 48 working weeks. Frequency delta at 1×, 2×, and 3× weekly visit cadence.</li>
-      <li>Repeat purchase rate (53%) and wallet-based adoption range (60–80%): loyalty industry benchmark data 2024–25. Dedicated loyalty app adoption (5–15%): industry benchmark 2024–25.</li>
-      <li>Square Lightning Network merchant rollout: Block Inc. announcements 2025–26. Merchant count: 4M.</li>
+      <li>Repeat purchase rate (66% against 27%): Oshi, Do Loyalty Programs Actually Work?, over 40,000 customers across seven merchants: oshi.tech/research</li>
+      <li>Dedicated loyalty app adoption (5–15%): industry benchmark 2024–25.</li>
+      <li>Square Bitcoin payments: Square press release, October 2025, and help pages, December 2026. Not available in New York State or outside the United States.</li>
       <li>Bitcoin four-year holding period performance vs managed fund benchmarks: publicly available on-chain data and fund performance disclosures. No specific fund named.</li>
       <li>† Loyalty app data terms (location, device identifier, behavioural profiling): representative terms from major UK coffee chain app privacy policies, 2024–25.</li>
-      <li>Sats rewards repeat purchase data: Bitcoin merchant reward programme aggregates. Individual results vary with BTC/GBP rate at time of credit.</li>
+      <li>Sats rewards: individual results vary with BTC/GBP rate at time of credit.</li>
     </ul>
+    <p class="article-corrected"><em>Corrected 24 December 2026.</em> The yearly figures in the text now use the same 48 weeks as the table. The repeat purchase rate was 53%, which we could not trace; it is now a published figure with its source. Square's Lightning payments are for sellers in the United States, not all four million of its merchants.</p>
   </div>
 
 </div><!-- /article-wrap -->
