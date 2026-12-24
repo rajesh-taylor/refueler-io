@@ -30,31 +30,7 @@ permalink: /editorial/looks-done-isnt-done/index.html
 }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-font-smoothing:antialiased;}
-  body{background:var(--bg);color:var(--fg);font-family:var(--ser);
-       font-size:var(--body-sz);line-height:var(--lh);
-       transition:background .3s,color .3s;min-height:100vh;}
-
-  /* ── HEADER ── */
-  .sh{border-bottom:1px solid var(--bd);padding:0 var(--g);
-      position:sticky;top:0;background:var(--bg);z-index:100;
-      transition:background .3s,border-color .3s;}
-  .shi{max-width:var(--max);margin:0 auto;height:56px;
-       display:flex;align-items:center;justify-content:space-between;}
-  .wm{font-family:var(--hed);font-weight:600;font-size:.875rem;
-      letter-spacing:.06em;color:var(--fg);text-decoration:none;}
-  .wmd{font-weight:300;opacity:.3;margin:0 .5rem;}
-  .wms{font-weight:400;opacity:.55;}
-  nav{display:flex;align-items:center;gap:2rem;}
-  nav a{font-family:var(--hed);font-size:.7rem;font-weight:500;
-        letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);
-        text-decoration:none;transition:color .2s;}
-  nav a:hover{color:var(--fg);}
-  .pill{font-family:var(--hed);font-size:.65rem;font-weight:500;
-        letter-spacing:.1em;text-transform:uppercase;
-        border:1px solid var(--bd);border-radius:100px;
-        padding:.35rem .85rem;background:transparent;color:var(--fg-2);
-        cursor:pointer;transition:border-color .2s,color .2s;}
-  .pill:hover{border-color:var(--fg-2);color:var(--fg);}
+  body{font-family:var(--ser);font-size:var(--body-sz);line-height:var(--lh);}
 
   /* ── WRAP / BREADCRUMB ── */
   .aw{max-width:var(--max);margin:0 auto;padding:0 var(--g);}
@@ -246,62 +222,7 @@ permalink: /editorial/looks-done-isnt-done/index.html
 
   @media(max-width:680px){:root{--g:1.125rem;} .ab{font-size:17px;}}
 
-  /* — Canonical nav + footer — */
-  .site-header {
-    border-bottom: 1px solid var(--border);
-    padding: 0 var(--gutter);
-    position: sticky; top: 0;
-    background: var(--bg);
-    z-index: 100;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .header-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .wordmark {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.06em;
-    text-transform: none;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .wordmark-divider { font-weight: 300; opacity: 0.3; margin: 0 0.5rem; }
-  .wordmark-section { font-weight: 400; letter-spacing: 0.06em; opacity: 0.55; text-transform: none; }
-  nav { display: flex; align-items: center; gap: 2rem; }
-  nav a {
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--text-primary); }
-  .theme-pill {
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 0.35rem 0.85rem;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
-  .theme-pill:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+  /* — Footer — */
   .site-footer {
     border-top: 1px solid var(--border);
     padding: 2rem var(--gutter);

@@ -40,8 +40,8 @@
      Persistence: localStorage rs-theme, never a cookie (Privacy-Share-1, 16 Oct 2026). The old
      .refueler.io cookie is read once, moved into localStorage, then expired.
      Carbon is default on the whole site (R-13). A visitor's saved choice wins.
-     The pill label is set again once the page has loaded: the pill doesn't exist yet
-     when this runs (F-7). theme-color (browser toolbar tint) follows the page's --bg. -->
+     The labels (the words, and the moon that replaces them on phones) are set again once the
+     page has loaded: they don't exist yet when this runs (F-7). theme-color (browser toolbar tint) follows the page's --bg. -->
 <!-- X5-2: this script is allowed by hash in src/_headers (/share/ + /share/signin/ CSP). Change it → recompute the hash there. -->
 <script>
   (function () {
@@ -61,12 +61,15 @@
     function applyTheme(theme) {
       var root = document.documentElement;
       var pill = document.getElementById('themePill');
+      var moon = document.getElementById('themeMoon');
       if (theme === 'carbon') {
         root.dataset.theme = 'carbon';
         if (pill) pill.textContent = 'Carbon / Paper';
+        if (moon) moon.setAttribute('aria-label', 'Switch to Paper');
       } else {
         delete root.dataset.theme;
         if (pill) pill.textContent = 'Paper / Carbon';
+        if (moon) moon.setAttribute('aria-label', 'Switch to Carbon');
       }
       var tint = document.querySelector('meta[name="theme-color"]');
       var bg = getComputedStyle(root).getPropertyValue('--bg').trim();

@@ -10,10 +10,11 @@
       <a href="/editorial/"{% if activePage == 'editorial' %} class="active"{% else %} class="nav-secondary"{% endif %}>Editorial</a>
       <a href="/support/"{% if activePage == 'support' %} class="active"{% else %} class="nav-secondary"{% endif %}>Support</a>
       <a href="/privacy/"{% if activePage == 'privacy' %} class="active"{% else %} class="nav-secondary"{% endif %}>Privacy</a>
+      <button class="theme-pill" id="themePill" onclick="toggleTheme()">Carbon / Paper</button>
+      <button class="moon" id="themeMoon" type="button" aria-label="Switch to Paper" onclick="toggleTheme()"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="moonDisc"><circle cx="12" cy="12" r="9"/></clipPath><g clip-path="url(#moonDisc)"><circle class="moon-lit" cx="12" cy="12" r="9"/><circle class="moon-shadow" cx="12" cy="12" r="9"/></g><circle class="moon-edge" cx="12" cy="12" r="9"/></svg></button>
       <button class="nav-hamburger" id="navHamburger" aria-label="Menu" onclick="toggleNavDrawer()">
         <span></span><span></span><span></span>
       </button>
-      <button class="theme-pill" id="themePill" onclick="toggleTheme()">Carbon / Paper</button>
     </nav>
   </div>
   <div class="nav-drawer" id="navDrawer">

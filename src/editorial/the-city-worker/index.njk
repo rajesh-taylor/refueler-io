@@ -31,84 +31,20 @@ permalink: /editorial/the-city-worker/index.html
 
 
   [data-theme="carbon"] {
-    --bg:             var(--carbon);
     --text-primary:   #E4E2DC;
     --text-secondary: #8A8680;
     --text-tertiary:  #5A5751;
-    --border:         #35373B;
     --blockquote-rule:#C8A96E;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-font-smoothing: antialiased; }
   body {
-    background: var(--bg);
     color: var(--text-primary);
     font-family: var(--body-font);
     font-size: var(--body-size-d);
     line-height: var(--body-lh-d);
-    transition: background 0.3s, color 0.3s;
-    min-height: 100vh;
   }
-
-  /* ============ SITE HEADER ============ */
-  .site-header {
-    border-bottom: 1px solid var(--border);
-    padding: 0 var(--gutter);
-    position: sticky; top: 0;
-    background: var(--bg);
-    z-index: 100;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .header-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .wordmark {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.06em;
-    text-transform: none;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .wordmark-divider { font-weight: 300; opacity: 0.3; margin: 0 0.5rem; }
-  .wordmark-section { font-weight: 400; letter-spacing: 0.06em; opacity: 0.55; text-transform: none; }
-
-  nav { display: flex; align-items: center; gap: 2rem; }
-  nav a {
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--text-primary); }
-
-  .theme-pill {
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 0.35rem 0.85rem;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
-  .theme-pill:hover { border-color: var(--text-secondary); color: var(--text-primary); }
 
   /* ============ ARTICLE LAYOUT ============ */
   .article-wrap {
@@ -628,8 +564,6 @@ permalink: /editorial/the-city-worker/index.html
     .ltv-grid { grid-template-columns: 1fr; }
     .ltv-grid-item { border-right: none; border-bottom: 1px solid var(--border); }
     .ltv-grid-item:last-child { border-bottom: none; }
-    nav a { display: none; }
-    nav a.active { display: inline; }
   }
 </style>
 </head>

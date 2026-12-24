@@ -30,74 +30,11 @@ permalink: /editorial/the-float/index.html
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-font-smoothing: antialiased; }
   body {
-    background: var(--bg);
     color: var(--text-primary);
     font-family: var(--body-font);
     font-size: var(--body-size-d);
     line-height: var(--body-lh-d);
-    transition: background 0.3s, color 0.3s;
-    min-height: 100vh;
   }
-
-  /* ============ SITE HEADER ============ */
-  .site-header {
-    border-bottom: 1px solid var(--border);
-    padding: 0 var(--gutter);
-    position: sticky; top: 0;
-    background: var(--bg);
-    z-index: 100;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .header-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .wordmark {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.06em;
-    text-transform: none;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .wordmark-divider { font-weight: 300; opacity: 0.3; margin: 0 0.5rem; }
-  .wordmark-section { font-weight: 400; letter-spacing: 0.06em; opacity: 0.55; text-transform: none; }
-
-  nav { display: flex; align-items: center; gap: 2rem; }
-  nav a {
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--text-primary); }
-
-  /* Command-centre Paper / Carbon pill */
-  .theme-pill {
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 0.35rem 0.85rem;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
-  .theme-pill:hover { border-color: var(--text-secondary); color: var(--text-primary); }
 
   /* ============ ARTICLE LAYOUT ============ */
   .article-wrap {
@@ -324,7 +261,6 @@ permalink: /editorial/the-float/index.html
   @media (max-width: 680px) {
     body { font-size: var(--body-size-m); line-height: var(--body-lh-m); }
     .article-body { max-width: var(--article-max-m); font-size: var(--body-size-m); line-height: var(--body-lh-m); }
-    nav a { display: none; }
   }
 
   /* ── Carbon mode accent ─────────────────────────────────────────
@@ -810,7 +746,7 @@ permalink: /editorial/the-float/index.html
         </details>
         <details class="fca-item">
           <summary><span class="fca-summary-label">Refueler position</span><span class="fca-chevron">›</span></summary>
-          <div class="fca-acc-body"><div class="fca-acc-req">Our architecture</div><div class="fca-acc-desc">Refueler holds no customer float. Rewards are issued as ecash to the user's device at point of earning. No preloaded balance model. No safeguarding obligation arises.</div><div class="fca-acc-applies">Outside perimeter by architecture</div></div>
+          <div class="fca-acc-body"><div class="fca-acc-req">Our architecture</div><div class="fca-acc-desc">Refueler holds no customer float. Rewards are issued as ecash to the user's device at point of earning. No preloaded balance model. No safeguarding obligation arises.</div><div class="fca-acc-applies">Under review</div></div>
         </details>
       </div>
     </div>
@@ -1226,7 +1162,7 @@ permalink: /editorial/the-float/index.html
             <tr>
               <td class="td-dim">Regulatory<br>compliance</td>
               <td>FCA registration, daily reconciliation, annual safeguarding audit, winding-down plan. Significant legal cost.</td>
-              <td class="td-rfr">No float held. No FCA safeguarding obligation. No registration required.<br><span class="fr-pill">Structurally outside perimeter</span></td>
+              <td class="td-rfr">No float held by Refueler. No safeguarding obligation arises. FCA perimeter question under active review.<br><span class="fr-pill">Under review</span></td>
             </tr>
           </tbody>
         </table>
@@ -1257,7 +1193,7 @@ permalink: /editorial/the-float/index.html
           <summary><span class="fr-summary-label">Regulatory compliance</span><span class="fr-chevron">›</span></summary>
           <div class="fr-acc-pair">
             <div class="fr-acc-panel"><div class="fr-acc-label">Legacy loyalty</div><div class="fr-acc-val">FCA registration, daily reconciliation, annual safeguarding audit, winding-down plan. Significant legal and compliance cost.</div></div>
-            <div class="fr-acc-panel"><div class="fr-acc-label fr-acc-label--rfr">Refueler</div><div class="fr-acc-val fr-acc-val--rfr">No float held. No FCA safeguarding obligation. No registration required. Structurally outside perimeter.</div></div>
+            <div class="fr-acc-panel"><div class="fr-acc-label fr-acc-label--rfr">Refueler</div><div class="fr-acc-val fr-acc-val--rfr">No float held by Refueler. No safeguarding obligation arises. FCA perimeter question under active review.</div></div>
           </div>
         </details>
         <details class="fr-item">
@@ -1374,7 +1310,7 @@ permalink: /editorial/the-float/index.html
         <div class="fscs-col">
           <div class="fscs-col__label">Bank / savings account</div>
           <div class="fscs-col__rows">
-            <div><div class="fscs-col__row-label">FSCS protection</div><div class="fscs-col__row-val fscs-col__row-val--strong">Up to £85,000 per person</div></div>
+            <div><div class="fscs-col__row-label">FSCS protection</div><div class="fscs-col__row-val fscs-col__row-val--strong">Up to £120,000 per person</div></div>
             <div><div class="fscs-col__row-label">Speed of recovery</div><div class="fscs-col__row-val">7 business days (statutory target)</div></div>
             <div><div class="fscs-col__row-label">Regulatory framework</div><div class="fscs-col__row-val">Prudential Regulation Authority · FSCS-backed deposit guarantee</div></div>
             <div><div class="fscs-col__row-label">Practical reality</div><div class="fscs-col__row-val">Protected. Guaranteed. Insured by statutory scheme.</div></div>
@@ -1399,7 +1335,7 @@ permalink: /editorial/the-float/index.html
           </div>
         </div>
       </div>
-      <p class="fscs-footnote">† Average recovery figure: PSR Review of failed payment and e-money firms, 2018–2023. FSCS limit correct as at May 2026 (£85,000 per eligible depositor per authorised firm). PS25/12 statutory priority claim applies only to correctly ring-fenced, registered firms. Refueler ecash model subject to ongoing FCA perimeter review.</p>
+      <p class="fscs-footnote">† Average recovery figure: PSR Review of failed payment and e-money firms, 2018–2023. FSCS limit since 1 December 2025: £120,000 per eligible depositor per authorised firm. PS25/12 statutory priority claim applies only to correctly ring-fenced, registered firms. Refueler ecash model subject to ongoing FCA perimeter review.</p>
     </div>
 
     <p>There is an unintentional honesty in what PS25/12 reveals about the existing model. Regulators do not create safeguarding requirements for industries in which customer money is not at risk. The supplementary regime exists because the previous framework was, in the FCA's own assessment, insufficient. The thing it was insufficient to protect is customer money — the same customer money that was, in the interim, earning float, generating breakage, and attracting eight-figure investment rounds from organisations with a professional interest in knowing where you buy your coffee and how often.</p>
@@ -1491,7 +1427,7 @@ permalink: /editorial/the-float/index.html
               <tr>
                 <td class="td-req">Refueler position</td>
                 <td>Refueler holds no customer float. Rewards are issued as ecash to the user's device at point of earning. No preloaded balance model. No safeguarding obligation arises.</td>
-                <td class="td-applies"><span class="fca-tag">Outside perimeter by architecture</span></td>
+                <td class="td-applies"><span class="fca-tag">Under review</span></td>
               </tr>
             </tbody>
           </table>
@@ -1556,7 +1492,7 @@ permalink: /editorial/the-float/index.html
               <tr>
                 <td class="td-dim">Regulatory<br>compliance</td>
                 <td>FCA registration (if in-scope), daily reconciliation, annual safeguarding audit, winding-down plan. Significant legal and compliance cost.</td>
-                <td class="td-rfr">No float held. No FCA safeguarding obligation. No registration required for loyalty model.<br><span class="fr-pill">Structurally outside perimeter</span></td>
+                <td class="td-rfr">No float held by Refueler. No safeguarding obligation arises. FCA perimeter question under active review.<br><span class="fr-pill">Under review</span></td>
               </tr>
               <tr>
                 <td class="td-dim">ICO / GDPR<br>exposure</td>

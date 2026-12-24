@@ -70,6 +70,12 @@
   --radius-modal:       12px;
   --border-weight:      0.5px;
   --theme-transition:   0.35s;
+
+  /* Carbon's ground (Suite-Build-2, 24 Dec 2026; as share.refueler.io): a grain, and a glow that lifts
+     towards the centre. Paper stays flat. --glow is the strength of the glow, 0 none to 1 full: the ONE
+     place to turn it down, read by the page and the header. */
+  --dial-img:           none;
+  --glow:               .85;
 }
 
 /* ─── Carbon override ────────────────────────────────────────────────────── */
@@ -115,6 +121,9 @@
   --text-primary:       var(--fg);
   --text-secondary:     var(--fg-muted);
   --text-tertiary:      var(--fg-subtle);
+
+  /* Ground. Address from the site root: a relative one is read from the stylesheet that uses it. */
+  --dial-img:           url(/assets/images/dither.png);
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
@@ -123,11 +132,50 @@
 html, body {
   font-family: var(--font-sans);
   font-weight: 300;
-  background-color: var(--bg);
   color: var(--fg);
   min-height: 100vh;
   transition: background-color var(--theme-transition) ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
+}
+/* The colour is on html alone. Never give body one: it would hide the grain. */
+html { background-color: var(--bg); }
+
+/* ─── Ground: Carbon's grain and glow ────────────────────────────────────── */
+/* Grain (body, header) and glow (html, header::after): one noise tile, drawn once flat and once faded
+   from the centre by a mask. Never a gradient: Safari draws a 1 % one as rings (Share, 16 Oct 2026).
+   The header carries both, so it is one sheet with the page and its only edge is the line; its mask is
+   the page's, a whole screen high, seen through the header. The open phone menu stays flat. */
+body::before, html::before, .site-header::before, .site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--dial-img);
+  background-size: 64px 64px;
+}
+body::before, html::before { position: fixed; }
+html::before, .site-header::after {
+  background-position: 29px 41px;   /* so the two grains don't line up */
+  opacity: var(--glow);
+  -webkit-mask: radial-gradient(ellipse at 50% 40%, #000, transparent 70%) no-repeat;
+  mask: radial-gradient(ellipse at 50% 40%, #000, transparent 70%) no-repeat;
+}
+.site-header::after {
+  -webkit-mask-size: 100% 100vh;
+  mask-size: 100% 100vh;
+  -webkit-mask-size: 100% 100dvh;   /* phones: follows the toolbar, as the page's does */
+  mask-size: 100% 100dvh;
+}
+/* Retina: one tile pixel per screen pixel, or the grain is smoothed away */
+@media (min-resolution: 2dppx) {
+  body::before, html::before, .site-header::before, .site-header::after { background-size: 32px 32px; }
+}
+@media (min-resolution: 3dppx) {
+  body::before, html::before, .site-header::before, .site-header::after { background-size: 21.333px 21.333px; }
+}
+@media print {
+  body::before, html::before, .site-header::before, .site-header::after { display: none; }
 }
 
 /* ─── Nav ────────────────────────────────────────────────────────────────── */
@@ -137,7 +185,7 @@ html, body {
   z-index: 100;
   background: var(--nav-bg);
   border-bottom: var(--border-weight) solid var(--border);
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  padding: 0 clamp(20px, 4vw, 48px);   /* px throughout the header: Plans and Status set a 15px root */
   transition: background var(--theme-transition) ease, border-color 0.25s ease;
 }
 .header-inner {
@@ -152,7 +200,8 @@ html, body {
 .wordmark {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 14px;
+  line-height: 1;
   letter-spacing: 0.06em;
   color: var(--fg);
   text-decoration: none;
@@ -162,7 +211,7 @@ html, body {
 .wordmark-divider {
   font-weight: 300;
   opacity: 0.5;
-  margin: 0 0.5rem;
+  margin: 0 8px;
 }
 .wordmark-section {
   font-weight: 400;
@@ -174,32 +223,35 @@ html, body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 28px;
 }
+/* Quiet links and pill, as on share.refueler.io (Suite-Build-2): regular weight, the quiet ink;
+   only the page you're on is full ink. */
 .site-nav a {
   font-family: var(--font-heading);
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--fg-muted);
+  color: var(--fg-subtle);
   text-decoration: none;
   transition: color 0.2s;
 }
 .site-nav a:hover { color: var(--fg); }
-.site-nav a.active { color: var(--fg); }
+.site-nav a.active { color: var(--fg); font-weight: 500; }
 
 .theme-pill {
   font-family: var(--font-heading);
-  font-size: 0.65rem;
+  font-size: 10.5px;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border: var(--border-weight) solid var(--border);
   border-radius: 100px;
-  padding: 0.35rem 0.85rem;
+  padding: 7px 14px;
   background: transparent;
-  color: var(--fg-muted);
+  color: var(--fg-subtle);
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
   white-space: nowrap;
@@ -210,6 +262,28 @@ html, body {
   border-color: var(--fg-muted);
   color: var(--fg);
 }
+
+/* The same switch on phones (640px and under): a crescent moon, ink only, as on share.refueler.io.
+   Carbon: a dark moon with a lit edge. Paper: a lit moon with a dark edge. The shadow crosses as the
+   page turns; its label is set in head.njk. */
+.moon {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.moon svg { display: block; width: 22px; height: 22px; }
+.moon-lit { fill: var(--fg); }
+.moon-shadow { fill: var(--bg); transform: translateX(5px); transition: transform var(--theme-transition) cubic-bezier(.2,.7,.2,1); }
+[data-theme="carbon"] .moon-shadow { transform: translateX(-5px); }
+.moon-edge { fill: none; stroke: var(--fg-muted); stroke-width: 1.25; }
+@media (hover: hover) { .moon:hover .moon-edge { stroke: var(--fg); } }
 
 /* ─── Section sub-menu (Share-Upload-2, U-3) ─────────────────────────────────
    One centred segmented pill under the header, rendered by section-nav.njk from
@@ -431,7 +505,7 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 /* ─── Reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .progress-bar, .btn, .slider, .slider::before,
-  html, body { transition: none; }
+  .moon-shadow, html, body { transition: none; }
 }
 
 /* ─── Hamburger button (hidden above 960px) ──────────────────────────────── */
@@ -468,7 +542,7 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
   right: 0;
   background: var(--nav-bg);
   border-bottom: var(--border-weight) solid var(--border);
-  padding: 16px clamp(1.25rem, 4vw, 3rem);
+  padding: 16px clamp(20px, 4vw, 48px);
   z-index: 99;
   flex-direction: column;
   gap: 0;
@@ -476,11 +550,11 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 }
 .nav-drawer a {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--fg-muted);
+  color: var(--fg-subtle);
   text-decoration: none;
   padding: 14px 0;
   border-bottom: var(--border-weight) solid var(--border);
@@ -489,32 +563,23 @@ input[type="email"]:focus { border-color: var(--fg-muted); }
 .nav-drawer a:last-child { border-bottom: none; }
 .nav-drawer a:hover,
 .nav-drawer a.active { color: var(--fg); }
+.nav-drawer a.active { font-weight: 500; }
 .site-header.nav-open .nav-drawer { display: flex; }
 
 /* ─── Tablet nav — 960px: tighten gap, hide low-priority links ────────────── */
 @media (max-width: 960px) {
-  .site-nav { gap: 1.25rem; }
+  .site-nav { gap: 20px; }
   .site-nav a.nav-secondary { display: none; }
   .nav-hamburger { display: flex; }
 }
 
 /* ─── Mobile nav collapse — canonical 640px breakpoint ───────────────────── */
 @media (max-width: 640px) {
-  .site-header { padding: 0 24px; }
+  .site-header { padding: 0 20px; }   /* in line with the page's own text */
   .site-nav a:not(.active) { display: none; }
-  .site-nav { gap: 0.75rem; }
+  .site-nav { gap: 8px; }
+  .theme-pill { display: none; }      /* the moon takes over */
+  .moon { display: grid; }
   /* The wordmark already names the section ("Refueler / Legend"): don't repeat it (F-15) */
   .site-header.has-wordmark-section .site-nav a.active { display: none; }
-}
-
-/* ─── Narrow phones — tighten, then drop the section name below 360px ─────── */
-@media (max-width: 374px) {
-  .site-header { padding: 0 20px; }
-  .site-nav { gap: 0.5rem; }
-}
-@media (max-width: 359px) {
-  /* No room for it beside the menu and theme buttons; the open menu still marks the page */
-  .site-nav a.active,
-  .wordmark-divider,
-  .wordmark-section { display: none; }
 }
