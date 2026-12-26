@@ -466,3 +466,5 @@ Advisories for software we depend on, checked against how we use it. Summaries o
 - **31 Oct 2026 · CVE-2026-96889 (sharp/librsvg)** — closed: the tooling bump landed (sharp 0.35.5, libvips 1.3.4). Never in anything served.
 - **2 Dec 2026 · GHSA-37g9-w4hg-h9qr (ws)** — not affected in anything served: memory use through automatic pongs, in local dev servers only (Eleventy, Share's dev tools). Bumped to 8.23.0 in refueler.io and Share the same day; wrangler's own copy updates when Cloudflare ships it.
 - **2 Dec 2026 · GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f (cross-spawn)** — not affected: Windows-only command injection, in a dev tool (eslint), and we build on macOS and Linux. Bumped to 7.1.2 in Share the same day.
+- **18 Dec 2026 · CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 (Vite)** — not affected in anything served: a test tool only, never opened to a network. Bumped to 8.3.8 in Share the same day.
+- **26 Dec 2026 · PickBucket (S3-compatible storage)** — not affected: we tested Cloudflare R2 with our own upload links and an unsigned copy header, and R2 refused every attempt.
